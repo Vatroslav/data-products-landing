@@ -1,10 +1,8 @@
 # Claude Design prompt, second version
 
-Prompt for Claude Design, written by Claude, given together with [decisions.md](../decisions.md). It uses two techniques
-from https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world. Technique 2 ("Be much more ambitious with your
-prompts") gives the model a clear creative vision, taken from a video game genre, to base its decisions on. Technique 1
-(the random string trick, also used in the [first prompt](claude-design-prompt.md)) picks the details within that
-vision.
+Prompt for Claude Design, written by Claude Code, given together with [decisions.md](../decisions.md). Like the
+[first prompt](claude-design-prompt.md), it uses the random string trick from
+https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world.
 
 ```
 Build a landing page that explains what a data product is. decisions.md is the brief: who the page is for, what it has to achieve and how its success will be measured.

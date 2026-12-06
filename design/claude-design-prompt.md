@@ -1,6 +1,6 @@
 # Claude Design prompt
 
-Prompt for Claude Design, written by Claude, given together with [decisions.md](../decisions.md). It uses the random
+Prompt for Claude Design, written by Claude Code, given together with [decisions.md](../decisions.md). It uses the random
 string trick from https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world.
 
 ```

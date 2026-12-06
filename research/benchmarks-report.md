@@ -1,7 +1,7 @@
 # Industry benchmarks and thresholds for an educational B2B "data product" microsite
 
 > ChatGPT Deep research (High effort) output, 6 December 2026, for the prompt in
-> [benchmarks-prompt.md](benchmarks-prompt.md). ChatGPT answered in Croatian; this is Claude's English translation,
+> [benchmarks-prompt.md](benchmarks-prompt.md). ChatGPT answered in Croatian; this is Claude Code's English translation,
 > with values and links unchanged. The original is in [benchmarks-report-hr.md](benchmarks-report-hr.md).
 
 ## Summary of findings

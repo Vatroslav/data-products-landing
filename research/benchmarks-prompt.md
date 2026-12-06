@@ -1,6 +1,6 @@
 # Benchmarks research prompt
 
-Prompt for ChatGPT Deep research (High effort), written by Claude, used to find industry benchmarks for the metrics and
+Prompt for ChatGPT Deep research (High effort), written by Claude Code, used to find industry benchmarks for the metrics and
 thresholds in [decisions.md](../decisions.md), section 6.
 
 ```

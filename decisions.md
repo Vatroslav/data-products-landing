@@ -118,7 +118,8 @@ them a bit, because these are 2 separate sites - one only educates, the other se
 both within one site, so the industry standard numbers will reflect that.
 
 Researching industry standard metrics is faster today than ever. I'll put ChatGPT to work researching them, and define
-the prompt together with Claude. The prompt Claude created can be seen [here](research/benchmarks-prompt.md).
+the prompt together with Claude Code. The prompt Claude Code created can be seen
+[here](research/benchmarks-prompt.md).
 
 ## 7. Time check
 
@@ -127,14 +128,14 @@ that's wasted time. I think it was Einstein who said that if he had an hour to s
 time thinking about it and only 20% solving it. I won't split the time for this assignment quite like that, because
 what I actually build matters too, so I'll move on to building soon - first the design, through Claude Design.
 
-ChatGPT did the research really fast. First I'm giving it to Claude to check whether it's what we need or whether
-ChatGPT missed the point.
+ChatGPT did the research really fast. First I'm giving it to Claude Code to check whether it's what we need or
+whether ChatGPT missed the point.
 
 ChatGPT's research answered our questions. The full research is available [here](research/benchmarks-report.md).
 
 ## 8. Design
 
-I asked Claude to write the prompt for Claude Design, using the random string trick from
+I asked Claude Code to write the prompt for Claude Design, using the random string trick from
 https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world. The prompt can be seen
 [here](design/claude-design-prompt.md).
 
@@ -150,10 +151,10 @@ My wife often runs into the problem that something in production is strange or r
 of some bug, so she tries to figure out how it was recorded, where, why, etc. To find out, she has to ask several
 different people and teams, and it's not rare to hear that she should ask someone else.
 
-To illustrate this, I remembered it could be interesting to try something similar to [nestworks](https://github.com/Vatroslav/nestworks), a game I was
-developing earlier, modelled on video games with a similar theme. During lunch I didn't come up with a detailed idea,
-but I knew the user mustn't spend too much time on the game. The interactive element should only serve to illustrate
-how a data product changes their current situation.
+To illustrate this, I remembered it could be interesting to try something similar to
+[nestworks](https://github.com/Vatroslav/nestworks), a game I was developing earlier, modelled on video games with a
+similar theme. During lunch I didn't come up with a detailed idea, but I knew the user mustn't spend too much time on
+the game. The interactive element should only serve to illustrate how a data product changes their current situation.
 
 ## 10. The first design
 
@@ -165,3 +166,6 @@ understand what a data product is. The first solution can be seen
 
 That's why I decided to go with a new prompt, in which I'll describe the game idea in more detail, but also the
 constraint that we're not making a real game.
+
+I asked Claude Code to write a new prompt for Claude Design, with a more detailed description of what I want. The
+prompt can be seen [here](design/claude-design-prompt-2.md).
