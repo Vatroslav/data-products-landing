@@ -177,3 +177,40 @@ confirmed that something like that would come in really handy for her. Now it's 
 I decided to hand it over to Claude Code, because it's easier for me to explain to it what I need, and I can trust it
 to put it together using all the tools it has available. The initial version of the second solution can be seen
 [here](https://vatroslav.github.io/data-products-landing/design/second-attempt/).
+
+## 12. Polishing
+
+I polished the page with Claude Code, on the live page, which I reviewed on a computer and on a phone.
+
+Claude Code first suggested four small fixes. I went through each one before deciding, and accepted all of them:
+
+- on the fourth question, the text still talked about three people
+- the counter counted taps, not people, so tapping the same machine again no longer increases it
+- the text mentioned the €1,240.00 amount before the wrong amount reached the invoice
+- the guarantee was described as a check that holds data back, but in data mesh a guarantee is a promise, plus a check
+  of whether it's kept
+
+My own changes:
+
+- At the top I needed an arrow pointing at the game, so the user knows they should click or tap. Even to me it wasn't
+  the most intuitive that I should click on the blocks, so I was sure some users would just scroll past without watching
+  the animation. I imagined a red arrow from the question mark after "Who can tell you why?" to the game, with red text
+  next to it. I wanted the text red because it pops out of the page. While the text sat straight under the arrow, it
+  looked lazily done, so now it runs along the arrow and follows its curve.
+- On mobile I decided the arrow isn't needed, because everything comes one after another. But it was important to me
+  that the interactive part comes into focus first, and only then the explanation. So the same text sits above the game,
+  and the switch and the counter are below the explanation of what to tap.
+- At first I tested the mobile view in Chrome DevTools (F12), where it said "Click", so I asked for "Tap a team to ask".
+  When Claude Code explained that the word depends on the device ("Tap" on a touch screen, "Click" with a mouse), that
+  seemed a smarter way to me, so I went back to it.
+- I noticed that on every drawn block the black header spilled over the rounded frame, and a strange purple fragment,
+  which turned out to be a badly drawn owner icon. Both are fixed.
+- No link may lead away from the page. Instead, a popup opens that briefly explains the landing page was made as part of
+  a hiring process. I decided this because I didn't want to send people from the page to something that could one day
+  become a real link, or to an error page. The only exception is the link to Zhamak Dehghani's original 2019 article on
+  data mesh, which I asked to add.
+- The line to the Finance report in the data mesh picture looked odd. I suggested putting the white square on the right,
+  the text to the right of it, and having the line go to the left side of the square.
+- On mobile there was too much empty space under the explanation, so its height now follows the text.
+- Text mustn't break early when there's still empty space, so the section intros now use the full width. This is one of
+  the AI-isms I've noticed in my own work too, so I try to watch out for it.
