@@ -1,9 +1,10 @@
 # Claude Design prompt, second version
 
-Prompt for Claude Design, written by Claude, given together with [decisions.md](../decisions.md). It uses Technique 2
-("Be much more ambitious with your prompts") from https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world:
-instead of a generic request, it gives the model a clear creative vision, taken from a video game genre, to base its
-decisions on.
+Prompt for Claude Design, written by Claude, given together with [decisions.md](../decisions.md). It uses two techniques
+from https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world. Technique 2 ("Be much more ambitious with your
+prompts") gives the model a clear creative vision, taken from a video game genre, to base its decisions on. Technique 1
+(the random string trick, also used in the [first prompt](claude-design-prompt.md)) picks the details within that
+vision.
 
 ```
 Build a landing page that explains what a data product is. decisions.md is the brief: who the page is for, what it has to achieve and how its success will be measured.
@@ -15,6 +16,13 @@ THE CREATIVE VISION
 The page is a factory floor seen from above, in the style of cozy factory-building games like nestworks (https://vatroslav.github.io/nestworks/), Modulus and shapez. Take their feel, not their art. Flat coloured blocks travel along conveyor belts between small square machines. Here the blocks are data, the machines are the systems and teams that pass it along, and the end of the line is an invoice a customer receives.
 
 One belt runs down the whole page. Each section is a station on that line, and scrolling feels like following a block from where it's created to where it's used. The mood is calm and satisfying, never busy. It still has to read as a serious page for a manager at a large company: clear headings, short copy, an obvious next step.
+
+Within that vision, pick the details this way:
+
+1. Generate a long, random alphanumeric string using a shell script.
+2. Define the colour scheme, typography, block shapes and layout details based on the string. Look beyond the surface for subpatterns, special numbers, anything that inspires you.
+3. Use your judgment to bring this direction to life and make it look great.
+4. Don't reveal the string in the design. It's only for your inspiration.
 
 THE INTERACTION COMES FIRST
 
