@@ -118,4 +118,4 @@ them a bit, because these are 2 separate sites - one only educates, the other se
 both within one site, so the industry standard numbers will reflect that.
 
 Researching industry standard metrics is faster today than ever. I'll put ChatGPT to work researching them, and define
-the prompt together with Claude.
+the prompt together with Claude. The prompt Claude created can be seen [here](research/benchmarks-prompt.md).
