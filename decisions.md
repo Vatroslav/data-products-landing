@@ -214,3 +214,23 @@ My own changes:
 - On mobile there was too much empty space under the explanation, so its height now follows the text.
 - Text mustn't break early when there's still empty space, so the section intros now use the full width. This is one of
   the AI-isms I've noticed in my own work too, so I try to watch out for it.
+- I changed one more thing: the main CTA isn't "Request a demo" but "See the product", because I remembered that we
+  first lead the user to see what solution we offer them, before they actually request a demo or pay for the product.
+
+## 13. Metrics
+
+Now that I have the page, I need to define what gets measured, and which numbers and thresholds we look at. I can take
+all of that from the earlier [ChatGPT research](research/benchmarks-report.md). The most important thing is to count how
+many visitors click our main CTA, but it's also important to count other things, so we can track how well the page
+educates people.
+
+| What I measure | Event on the page | I expect | Below this, I change the page |
+|---|---|---|---|
+| Visitors who click the main CTA, "See the product" | `cta_click` on `product-header`, `product-final` | 10-15% | 5% |
+| Visitors who start the game | `interaction_start` | 30-45% | 20% |
+| Of those who start it, how many open the product card at the end of the game | `interaction_complete` | 55-65% | 40% |
+| Visitors who open one more guide page (the landing page's job from section 5) | `fake_door` on the guide pages | 40-50% | 30% |
+
+Demo requests and purchases are still the real goal (section 6), but they happen on the product page, weeks or months
+later. I expect demo requests from about 0.1-0.3% of this page's visitors. I won't judge the page by purchases early on,
+because they only show reliably after 9-12 months. For the numbers in the table, about 1,000 visits is enough to decide.
