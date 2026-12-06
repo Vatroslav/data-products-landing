@@ -9,11 +9,9 @@ vision.
 ```
 Build a landing page that explains what a data product is. decisions.md is the brief: who the page is for, what it has to achieve and how its success will be measured.
 
-A first version exists at https://vatroslav.github.io/data-products-landing/design/first-attempt/. It looks good, but the interactive part feels bolted on, and it comes after so much text that a manager would scroll past before reaching it. This version is built around the interaction.
-
 THE CREATIVE VISION
 
-The page is a factory floor seen from above, in the style of cozy factory-building games like nestworks (https://vatroslav.github.io/nestworks/), Modulus and shapez. Take their feel, not their art. Flat coloured blocks travel along conveyor belts between small square machines. Here the blocks are data, the machines are the systems and teams that pass it along, and the end of the line is an invoice a customer receives.
+The page is a factory floor seen from above, in the style of cozy factory-building games like nestworks (https://vatroslav.github.io/nestworks/), Modulus (https://store.steampowered.com/app/2779120/Modulus/) and shapez 2 (https://store.steampowered.com/app/2162800/shapez_2/). Take their feel, not their art. Flat coloured blocks travel along conveyor belts between small square machines. Here the blocks are data, the machines are the systems and teams that pass it along, and the end of the line is an invoice a customer receives.
 
 One belt runs down the whole page. Each section is a station on that line, and scrolling feels like following a block from where it's created to where it's used. The mood is calm and satisfying, never busy. It still has to read as a serious page for a manager at a large company: clear headings, short copy, an obvious next step.
 
