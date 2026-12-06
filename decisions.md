@@ -2,6 +2,33 @@
 
 The thinking behind the page, in the order the decisions were made.
 
+## Executive summary
+
+The brief asked for a small landing page "about data products". I took "about" as the key word, so the page explains
+what a data product is instead of selling one straight away.
+
+- The page is for managers in large companies who know little or nothing about data products, but can decide on a
+  purchase or at least get it started (sections 1, 3 and 6).
+- "We" are Orrikin, a made-up company that sells software for data products. Large companies buy through sales, so the
+  page leads people to the product page, where they can request a demo. Its other job is to get them to open more pages
+  of the guide (sections 5 and 6).
+- The game starts from a real problem. When my wife, a consultant, finds something recorded wrongly in production, she
+  asks team after team where it came from, and often hears that she should ask someone else. In a few taps the game
+  shows that, and then how the same line works with data products. It's short on purpose, because it should only
+  illustrate the point. She saw it and said something like that would come in really handy for her (sections 9 and 11).
+- I dropped the first design because the game felt squeezed in, with too much text before it. I expect a manager would
+  scroll past that text (section 10).
+- While polishing, I added a red arrow pointing at the game, because even to me it wasn't obvious that the blocks are
+  clickable. I accepted Claude Code's fixes, including how the page describes a guarantee: in data mesh it's a promise,
+  plus a check of whether it's kept. Links to pages that don't exist open a short note instead of leaving the page. The
+  main CTA became "See the product" instead of "Request a demo", because people should first see what we offer
+  (section 12).
+- The main number is how many visitors click "See the product". I expect 10-15%, and below 5% I'd change the page. I
+  also track how many visitors start and finish the game and open more guide pages. Demo requests and purchases are the
+  real goal, but they happen later, on the product page, so I won't judge the page by purchases early on (section 13).
+- Claude Code wrote the prompts for Claude Design and polished the page with me, and ChatGPT researched the benchmarks.
+  Time spent, split into thinking and building, is in [time-log.md](time-log.md).
+
 ## 1. Who is the page for?
 
 First question: who are we making the page for? Who will read it? Who is the target audience? What do we want to
