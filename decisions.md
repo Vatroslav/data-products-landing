@@ -78,6 +78,9 @@ That immediately gives us metrics for ourselves - from the classic ones, like ho
 page, how many of them linger on which parts of the page, and which buttons they click to go to other pages within the
 site; to more advanced ones that can help us identify a person's knowledge before and after they go through our site.
 
+There will still be something interactive on the landing page itself, because it helps the person move on to the other
+pages within the site.
+
 ## 6. Who we are, and what we want from this
 
 All of this leads to a question I maybe should have asked at the start - who are we, and what do we want to get from
