@@ -48,5 +48,5 @@ nothing and people who know something. The page can start by introducing a perso
 more complex topics.
 
 I need to keep in mind that this is a landing page and that I only have 4 hours, not that I'm creating an actual
-finished product. That's why some parts can be built as a false door, but the landing page still needs to be
+finished product. That's why some parts can be built as a fake door, but the landing page still needs to be
 interesting enough for anyone to click anything on it.
