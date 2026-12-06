@@ -84,7 +84,7 @@ header nav .btn{padding:9px 14px;font-size:14px}
   .hero-copy .lead{display:none}
   .tap-cue{display:block;order:3;margin:0}
   .stage{order:4;margin-top:6px}
-  .hint{order:5;margin-top:4px;min-height:4.7em;font-size:15.5px}
+  .hint{order:5;margin-top:4px;min-height:0;font-size:15.5px}
   .controls{order:6;margin-top:0;gap:10px 14px}
   .skip{order:7;margin-top:0}
   .toggle button{font-size:13.5px;padding:9px 10px}
@@ -488,7 +488,7 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
         <div class="st-mark" aria-hidden="true">04</div>
         <span class="mono">Where it fits</span>
         <h2 id="h-mesh">One of four ideas in data mesh</h2>
-        <p>Data mesh, described by Zhamak Dehghani, is a way to run data in large organisations. Data products sit at its centre.</p>
+        <p>Data mesh, first described by Zhamak Dehghani in <a href="https://martinfowler.com/articles/data-monolith-to-mesh.html" target="_blank" rel="noopener" data-track-cta="mesh-original-article">a 2019 article</a>, is a way to run data in large organisations. Data products sit at its centre.</p>
       </div>
       <div class="mesh">
         <div class="card" role="img" aria-label="Three data products, owned by Sales, Billing and Logistics, standing on a shared platform under a strip of shared rules. Billing's product reads from Sales' output; Finance reads from Billing's output.">
@@ -518,9 +518,10 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
             </g>
             <path d="M142,134 H198" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
             <circle cx="150" cy="70" r="10" fill="#1C2220"/><text x="150" y="74" text-anchor="middle" style="font:700 11px var(--mono);fill:#fff">1</text>
-            <path d="M280,142 Q290,186 236,200" fill="none" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
-            <rect x="206" y="190" width="30" height="22" rx="4" fill="#FBFBF6" stroke="#1C2220" stroke-width="1.5"/>
-            <text x="200" y="205" text-anchor="end" style="font:500 10px var(--mono);fill:#4E5853">Finance report reads it</text>
+            <path d="M286,134 C304,134 292,197 310,197" fill="none" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <rect x="310" y="186" width="30" height="22" rx="4" fill="#FBFBF6" stroke="#1C2220" stroke-width="1.5"/>
+            <text x="348" y="195" style="font:500 10px var(--mono);fill:#4E5853">Finance report</text>
+            <text x="348" y="207" style="font:500 10px var(--mono);fill:#4E5853">reads it</text>
 
             <rect x="10" y="218" width="420" height="26" rx="5" fill="#D6D8C7"/>
             <text x="22" y="236" style="font:600 11px var(--mono);letter-spacing:.06em;fill:#4E5853">SELF-SERVE PLATFORM</text>
@@ -1014,8 +1015,8 @@ function cueClearOfHeading(h){
   return true;
 }
 function placeCue(){
+  if (!wide.matches){ tapCue.textContent = 'Tap a team'; hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
   tapCue.textContent = CUE;
-  if (!wide.matches){ hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
   var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect();
   var sx = q.right - h.left + 8, sy = q.top - h.top + q.height * 0.74;
   var ex = s.left - h.left - 10;

@@ -10,8 +10,9 @@ Time budget: 3-4 hours.
 
 - `index.html` - the page itself, live at https://vatroslav.github.io/data-products-landing/. Static HTML, CSS and
   JavaScript in one file. Tracking hooks (data attributes and events, nothing sent anywhere) are described in
-  [design/second-attempt/README.md](design/second-attempt/README.md). No link leaves the page: links to pages
-  that don't exist open a short note saying the page was made as part of a hiring process.
+  [design/second-attempt/README.md](design/second-attempt/README.md). Apart from the link to Zhamak Dehghani's
+  original data mesh article (opens in a new tab), no link leaves the page: links to pages that don't exist open a
+  short note saying the page was made as part of a hiring process.
 - `decisions.md` - the thinking behind the page: who it's for, what it should achieve, and why it looks the way it
   does. Written as the work happened, in order.
 - `time-log.md` - when I worked on it, split into thinking and building.
