@@ -16,4 +16,6 @@ Time budget: 3-4 hours.
 - `decisions.md` - the thinking behind the page: who it's for, what it should achieve, and why it looks the way it
   does. Written as the work happened, in order.
 - `time-log.md` - when I worked on it, split into thinking and building.
+- `research/` - the benchmarks research behind the metrics in `decisions.md`: the ChatGPT Deep research prompt, its
+  report in English, and the Croatian original.
 - `design/` - the Claude Design prompts and the two designs they produced, kept as they came out.
