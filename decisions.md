@@ -39,3 +39,14 @@ So their need is to understand what a data product is in a simple and quick way,
 articles or long blog posts with just a few images. What will hold their attention and make them actually learn
 something is the interactivity of the page, for example one or more small games on the page - because games, as an
 interactive medium, engage a person's brain much more than reading alone.
+
+## 3. Levels of knowledge, and what fits in 4 hours
+
+People who come to the page will have different levels of knowledge about data, about products and about data
+products themselves. This page won't be for people who already know the subject well, but it will help people who know
+nothing and people who know something. The page can start by introducing a person to the basics and then move on to
+more complex topics.
+
+I need to keep in mind that this is a landing page and that I only have 4 hours, not that I'm creating an actual
+finished product. That's why some parts can be built as a false door, but the landing page still needs to be
+interesting enough for anyone to click anything on it.
