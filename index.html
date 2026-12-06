@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What is a data product? | Orrikin</title>
+<meta name="description" content="A customer got a wrong invoice. Follow the number down a factory floor and see what a data product changes.">
+<style>
+:root{
+  --floor:#EEEFE5; --floor-dot:#D6D8C7; --paper:#FBFBF6;
+  --ink:#1C2220; --ink-2:#4E5853; --ink-3:#7C8580;
+  --belt:#2F3734; --belt-mark:#58625D;
+  --amber:#E7A33E; --coral:#D9553B; --indigo:#3E4FCF; --teal:#1C8C77;
+  --indigo-soft:rgba(62,79,207,.07);
+  --r:8px; --tile:40px;
+  --mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--floor);
+  background-image:radial-gradient(var(--floor-dot) 1.2px,transparent 1.3px);background-size:var(--tile) var(--tile);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:750}
+h2{font-size:clamp(24px,3vw,34px);font-weight:720}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 var(--sans);padding:14px 20px;border-radius:6px;border:2px solid var(--ink);text-decoration:none;cursor:pointer;background:var(--paper);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,[tabindex]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(238,239,229,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--floor-dot)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.01em;text-decoration:none}
+.logo svg{display:block}
+header nav{display:flex;gap:18px;align-items:center}
+header nav a.navlink{text-decoration:none;color:var(--ink-2);font-size:15px}
+header nav .btn{padding:9px 14px;font-size:14px}
+@media (max-width:640px){header nav a.navlink{display:none}}
+
+/* hero */
+.hero{padding:28px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.hero-copy .mono{color:var(--indigo);margin-bottom:14px;display:block}
+.hero-copy .lead{margin-top:14px;color:var(--ink-2);font-size:18px;max-width:30em}
+.controls{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.toggle{display:inline-flex;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:3px}
+.toggle button{font:600 14px/1 var(--sans);border:0;background:transparent;color:var(--ink-2);padding:10px 12px;border-radius:5px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toggle.nudge{box-shadow:0 0 0 4px rgba(62,79,207,.25)}
+@media (prefers-reduced-motion:no-preference){.toggle.nudge{animation:nudge 1.8s ease-in-out infinite}}
+@keyframes nudge{50%{box-shadow:0 0 0 8px rgba(62,79,207,.12)}}
+.counter{display:flex;align-items:baseline;gap:8px;color:var(--ink-2)}
+.counter b{font:700 26px/1 var(--mono);color:var(--ink);min-width:1.2em;display:inline-block}
+.hint{margin-top:16px;min-height:3.2em;color:var(--ink);font-size:16px;border-left:3px solid var(--indigo);padding-left:12px}
+.skip{display:inline-block;margin-top:18px;color:var(--ink-2);font-size:15px}
+
+.stage{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:10px;box-shadow:6px 6px 0 var(--ink);max-width:520px;width:100%;justify-self:center}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stage .tag{position:absolute;top:-13px;left:16px;background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:4px}
+
+@media (max-width:860px){
+  .hero{padding:16px 0 32px}
+  .hero .wrap{grid-template-columns:1fr;gap:16px}
+  .hero-copy{display:contents}
+  .hero-copy .mono{order:1;margin-bottom:-4px}
+  .hero-copy h1{order:2;font-size:27px}
+  .hero-copy .lead{display:none}
+  .controls{order:3;margin-top:0;gap:10px 14px}
+  .stage{order:4;margin-top:6px}
+  .hint{order:5;margin-top:4px;min-height:0;font-size:15.5px}
+  .skip{order:6;margin-top:0}
+  .toggle button{font-size:13.5px;padding:9px 10px}
+  .counter{font-size:15px}.counter b{font-size:22px}
+  .stage{box-shadow:4px 4px 0 var(--ink)}
+}
+
+/* floor svg */
+.belt{fill:none;stroke:var(--belt);stroke-width:16;stroke-linejoin:round;stroke-linecap:square}
+.belt-marks{fill:none;stroke:var(--belt-mark);stroke-width:10;stroke-dasharray:3 9;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.belt-marks{animation:run 1.2s linear infinite}}
+.paused .belt-marks,.paused .read{animation-play-state:paused!important}
+@keyframes run{to{stroke-dashoffset:-12}}
+.m-body{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.m-strip{fill:var(--ink)}
+.m-led{fill:var(--floor-dot);transition:fill .3s}
+.machine.asked .m-led{fill:var(--coral)}
+.m-name{font:700 11.5px var(--sans);fill:var(--ink);text-anchor:middle}
+.m-team{font:500 9.5px var(--mono);fill:var(--ink-3);text-anchor:middle;letter-spacing:.04em}
+.machine{cursor:pointer;outline:none}
+.machine .m-hit{fill:transparent}
+.machine:hover .m-body,.machine:focus-visible .m-body{stroke:var(--indigo);stroke-width:3}
+.ask{fill:var(--indigo)}
+.ask-t{font:700 11px var(--sans);fill:#fff;text-anchor:middle}
+@media (prefers-reduced-motion:no-preference){.ask-g{animation:bob 2.4s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.machine.asked .ask-g{display:none}
+.trail{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:5 4;opacity:.85}
+.w-only,.d-only{transition:opacity .45s ease}
+.mode-with .w-only{opacity:0;pointer-events:none}
+.d-only{opacity:0;pointer-events:none}
+.mode-with .d-only{opacity:1;pointer-events:auto}
+.frame{fill:var(--indigo-soft);stroke:var(--indigo);stroke-width:2.5;cursor:pointer}
+.frame-sm{fill:rgba(28,34,32,.03);stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 3}
+.ftab{fill:var(--indigo)} .ftab-t{font:700 11px var(--sans);fill:#fff}
+.ftab-sm{fill:var(--ink-3)}
+.fsub{font:500 9.5px var(--mono);fill:var(--indigo);letter-spacing:.03em}
+.owner-chip{fill:var(--paper);stroke:var(--indigo);stroke-width:1.5}
+.owner-t{font:600 10px var(--sans);fill:var(--indigo)}
+.owner.alert .owner-chip{fill:var(--coral);stroke:var(--coral)} .owner.alert .owner-t{fill:#fff}
+.gate{fill:var(--ink-3);transition:fill .3s}
+.gate.fail{fill:var(--coral)} .gate.pass{fill:var(--teal)}
+.lbl.fail{fill:var(--coral);font-weight:700}.lbl.pass{fill:var(--teal);font-weight:700}
+.port{fill:var(--indigo)}
+.lbl{font:500 9.5px var(--mono);fill:var(--ink-2);letter-spacing:.03em}
+.read{fill:none;stroke:var(--indigo);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.read{animation:readflow 1s linear infinite}}
+@keyframes readflow{to{stroke-dashoffset:-7}}
+.inv-paper{fill:#fff;stroke:var(--ink);stroke-width:2}
+.inv-h{font:600 9.5px var(--mono);fill:var(--ink-3);letter-spacing:.06em}
+.inv-amt{font:750 20px var(--sans);fill:var(--ink)}
+.inv-amt.bad{fill:var(--coral)} .inv-amt.good{fill:var(--teal)}
+.inv-st{font:600 10px var(--sans);fill:var(--ink-2)}
+.inv-note{font:500 11px var(--sans);fill:var(--ink-2);text-anchor:middle}
+.blk-a{fill:var(--amber);stroke:var(--ink);stroke-width:1.5}
+.blk-w{fill:var(--coral);stroke:var(--ink);stroke-width:1.5}
+.blk-x{stroke:#fff;stroke-width:2}
+@media (prefers-reduced-motion:no-preference){.shake{animation:shake .4s ease 2}}
+@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+
+.bubble{position:absolute;z-index:5;max-width:230px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .2s}
+.bubble.show{opacity:1}
+.bubble .who{display:block;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9CDBF;margin-bottom:3px}
+.bubble::after{content:"";position:absolute;left:var(--px,50%);width:10px;height:10px;background:var(--ink);transform:translate(-50%,0) rotate(45deg)}
+.bubble.above::after{bottom:-5px}
+.bubble.below::after{top:-5px}
+.bubble.alert{background:var(--coral)} .bubble.alert::after{background:var(--coral)}
+.bubble.alert .who{color:#FFE3DB}
+
+/* page belt */
+main{position:relative}
+.line{position:absolute;left:28px;top:0;bottom:0;width:12px;background:var(--belt);border-radius:2px;
+  background-image:repeating-linear-gradient(180deg,var(--belt) 0 9px,var(--belt-mark) 9px 12px)}
+.line-block{position:absolute;left:-3px;top:0;width:18px;height:18px;background:var(--amber);border:2px solid var(--ink);border-radius:3px;transform:translateY(var(--y,0px));will-change:transform}
+@media (max-width:860px){.line{left:10px;width:8px}.line-block{left:-4px;width:16px;height:16px}}
+.stations{position:relative;padding-bottom:8px}
+section.st{position:relative;padding:64px 0 24px 0}
+section.st .wrap{padding-left:84px}
+@media (max-width:860px){section.st{padding-top:44px}section.st .wrap{padding-left:40px}}
+.st-mark{position:absolute;left:-60px;top:4px;width:36px;height:36px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:700 13px var(--mono)}
+@media (max-width:860px){.st-mark{left:-34px;width:26px;height:26px;font-size:11px;top:2px}}
+.st-head{position:relative;max-width:720px}
+.st-head .mono{color:var(--ink-3);display:block;margin-bottom:8px}
+.st-head p{margin-top:12px;color:var(--ink-2);font-size:18px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:18px}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.trio .card svg{width:100%;height:auto;max-height:92px;display:block;margin-bottom:10px}
+.trio .card p{color:var(--ink-2);margin-top:6px;font-size:16px}
+.note{margin-top:18px;color:var(--ink-2);font-size:16px;max-width:760px;display:flex;gap:14px;align-items:flex-start}
+.note svg{flex:none}
+@media (max-width:760px){.trio{grid-template-columns:1fr}.trio .card{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:start}.trio .card svg{grid-row:span 2;margin:0}}
+
+.compare{margin-top:28px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--paper)}
+.compare .row{display:grid;grid-template-columns:1.1fr 1.5fr 1.5fr;border-top:1px solid var(--floor-dot)}
+.compare .row:first-child{border-top:0;background:var(--ink);color:var(--paper)}
+.compare .row > *{padding:14px 16px}
+.compare .row:first-child > *{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px}
+.compare .k{font-weight:700}
+.compare .b{color:var(--ink-2)}
+.compare .a{color:var(--ink);border-left:3px solid var(--indigo)}
+.compare .row:first-child .a{border-left-color:var(--indigo)}
+.compare .row:first-child > *{color:var(--paper)}
+@media (max-width:760px){
+  .compare .row{grid-template-columns:1fr}
+  .compare .row:first-child{display:none}
+  .compare .row > *{padding:4px 16px}
+  .compare .k{padding-top:14px}
+  .compare .b::before{content:"Today: ";font-weight:600}
+  .compare .a{margin:4px 16px 14px;padding:4px 10px}
+  .compare .a::before{content:"With a data product: ";font-weight:600}
+}
+
+.not-pic{margin-top:28px}
+.not-pic svg{width:100%;height:auto;display:block}
+.not-list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.not-list li{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:14px 16px;font-size:15.5px;color:var(--ink-2)}
+.not-list li b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+
+.mesh{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;margin-top:28px;align-items:center}
+.mesh svg{width:100%;height:auto;display:block}
+.mesh ol{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.mesh li{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.mesh li .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 12px var(--mono)}
+.mesh li.here .n{background:var(--indigo)}
+.mesh li p{color:var(--ink-2);font-size:15.5px}
+@media (max-width:860px){.mesh{grid-template-columns:1fr}}
+
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:17px;height:10px;background:repeating-linear-gradient(90deg,var(--belt) 0 9px,var(--belt-mark) 9px 12px);border-radius:2px}
+.steps li{position:relative;padding:0 12px 0 0}
+.steps .sq{position:relative;width:44px;height:44px;background:var(--paper);border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;font:700 13px var(--mono)}
+.steps li:first-child .sq{background:var(--amber)}
+.steps h3{margin-top:14px;font-size:16.5px}
+.steps p{margin-top:4px;color:var(--ink-2);font-size:15px}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:18px}
+  .steps::before{left:17px;right:auto;top:0;bottom:0;width:10px;height:auto;background:repeating-linear-gradient(180deg,var(--belt) 0 9px,var(--belt-mark) 9px 12px)}
+  .steps li{display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+  .steps h3{margin-top:0;grid-column:2}
+  .steps p{grid-column:2}
+  .steps .sq{grid-row:span 2}
+}
+
+.cta{margin-top:12px}
+.cta .card{padding:32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:center;box-shadow:6px 6px 0 var(--ink)}
+.cta .card p{color:var(--ink-2);margin-top:12px}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:860px){.cta .card{grid-template-columns:1fr;padding:22px;box-shadow:4px 4px 0 var(--ink)}.cta .actions{justify-content:flex-start}}
+
+footer{padding:56px 0 40px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--ink-2)}
+
+/* dialogs */
+dialog{border:2px solid var(--ink);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);max-width:min(560px,calc(100vw - 24px));width:100%;box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(28,34,32,.45)}
+.dlg-h{background:var(--indigo);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-h .mono{opacity:.85}
+.dlg-h h2{font-size:24px;margin-top:4px}
+.x{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff;border-radius:6px;width:36px;height:36px;font:700 18px/1 var(--sans);cursor:pointer;flex:none}
+.dlg-b{padding:18px 20px 20px;max-height:min(70vh,620px);overflow:auto}
+.dlg-b h3{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:18px 0 8px}
+.dlg-b h3:first-child{margin-top:0}
+.owner-row{display:flex;gap:12px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:8px;background:var(--amber);border:2px solid var(--ink);display:grid;place-items:center;font-weight:750}
+.fields{width:100%;border-collapse:collapse;font-size:15px}
+.fields td{padding:7px 0;border-top:1px solid var(--floor-dot);vertical-align:top}
+.fields td:first-child{font-family:var(--mono);font-size:13px;padding-right:12px;white-space:nowrap}
+.promises{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.promises li{display:flex;gap:8px}
+.promises li::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:2px;background:var(--teal)}
+.status{font-size:14px;background:var(--floor);border-radius:8px;padding:10px 12px;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{font-size:15px;font-weight:600;color:var(--indigo)}
+#soon .dlg-h{background:var(--ink)}
+#soon p{color:var(--ink-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Orrikin, home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="5" y="5" width="18" height="18" rx="3" fill="none" stroke="#3E4FCF" stroke-width="2"/><rect x="10" y="10" width="8" height="8" rx="1.5" fill="#E7A33E" stroke="#1C2220" stroke-width="1.5"/></svg>
+      Orrikin
+    </a>
+    <nav aria-label="Main">
+      <a class="navlink" href="#what" data-track-cta="nav-definition">What it is</a>
+      <a class="navlink" href="#start" data-track-cta="nav-start">How to start</a>
+      <a class="btn" href="https://orrikin.example/demo" data-fake-door="Demo request" data-track-cta="demo-header">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<span id="top"></span>
+<!-- STATION 00: the interaction -->
+<section class="hero" data-track-section="interaction" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="mono">What is a data product?</span>
+      <h1 id="h-hero">A customer got the wrong invoice. Who can tell you why?</h1>
+      <p class="lead">This is how data moves through most companies: from system to system, team to team. Tap the machines to ask where the amount came from.</p>
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="How the line is run">
+          <button type="button" id="btn-today" aria-pressed="true" data-track-tap="mode:today">Today</button>
+          <button type="button" id="btn-with" aria-pressed="false" data-track-tap="mode:with-data-products">With data products</button>
+        </div>
+        <div class="counter" aria-live="polite"><span id="count-label">People asked</span> <b id="count">0</b></div>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">The invoice says €1,240.00. Tap a machine to ask where that number came from.</p>
+      <a class="skip" href="#what" data-track-cta="skip-to-explanation">Skip to the explanation ↓</a>
+    </div>
+
+    <div class="stage" id="stage" data-track-interaction="invoice-trail">
+      <span class="tag mono" id="stage-tag">Today</span>
+      <svg id="floor" viewBox="0 12 400 424" role="group" aria-label="Factory floor: data about an invoice amount moving between systems">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9553B"/></marker>
+        </defs>
+
+        <!-- product frames (behind everything) -->
+        <g class="d-only" id="frames">
+          <rect class="frame-sm" x="14" y="42" width="92" height="114" rx="10"/>
+          <rect class="ftab-sm" x="14" y="22" width="78" height="20" rx="4"/>
+          <text class="ftab-t" x="22" y="36">Orders</text>
+          <text class="fsub" x="20" y="150" style="fill:#7C8580">Sales team</text>
+
+          <g id="product" class="product" tabindex="0" role="button" aria-label="Open the Invoice amounts data product card" data-track-tap="open-card:frame">
+            <rect class="frame" x="148" y="42" width="240" height="114" rx="10"/>
+            <rect class="ftab" x="148" y="22" width="118" height="20" rx="4"/>
+            <text class="ftab-t" x="156" y="36">Invoice amounts</text>
+            <g class="owner" id="owner">
+              <rect class="owner-chip" x="290" y="23" width="98" height="18" rx="9"/>
+              <text class="owner-t" x="339" y="35.5" text-anchor="middle">Owner: Lena M.</text>
+            </g>
+            <text class="fsub" x="156" y="150">data product · Billing team</text>
+          </g>
+        </g>
+
+        <!-- belts -->
+        <g id="belts">
+          <g class="w-only"><path class="belt" d="M60,88 H200"/><path class="belt-marks" d="M60,88 H200"/></g>
+          <path class="belt" d="M200,88 H340"/><path class="belt-marks" d="M200,88 H340"/>
+          <g class="w-only"><path class="belt" d="M340,88 V236 H200"/><path class="belt-marks" d="M340,88 V236 H200"/></g>
+          <g class="d-only"><path class="belt" d="M340,88 V172"/><path class="belt-marks" d="M340,88 V172"/></g>
+          <path class="belt" d="M200,236 V336"/><path class="belt-marks" d="M200,236 V336"/>
+        </g>
+
+        <!-- read lines (with data products) -->
+        <g class="d-only">
+          <path class="read" d="M106,88 H168"/>
+          <circle cx="106" cy="88" r="4" class="port"/>
+          <path class="read" d="M340,184 V204"/>
+          <path class="read" d="M326,182 Q262,188 222,206"/>
+        </g>
+
+        <path id="route-today" d="M60,88 H340 V236 H200 V336" fill="none" stroke="none"/>
+        <path id="route-with" d="M200,88 H340 V172" fill="none" stroke="none"/>
+
+        <g id="blocks"></g>
+
+        <!-- gate + output port -->
+        <g class="d-only">
+          <rect class="gate" id="gate" x="318" y="152" width="44" height="8" rx="2"/>
+          <text class="lbl" id="gate-lbl" x="312" y="170" text-anchor="end">quality check</text>
+          <rect class="port" x="322" y="172" width="36" height="10" rx="2"/>
+          <text class="lbl" x="362" y="194">output</text>
+        </g>
+
+        <g id="trails" class="w-only"></g>
+
+        <!-- machines -->
+        <g id="machines"></g>
+
+        <!-- invoice -->
+        <g id="invoice" class="machine" tabindex="0" role="button" aria-label="Look at the invoice" data-id="invoice" data-track-tap="tap:invoice" transform="translate(200,372)">
+          <rect class="inv-paper" x="-72" y="-36" width="144" height="70" rx="4"/>
+          <path d="M-72,-22 H72" stroke="#1C2220" stroke-width="1"/>
+          <text class="inv-h" x="-62" y="-26">INVOICE #4471</text>
+          <text class="inv-amt" id="inv-amt" x="-62" y="2">€ —</text>
+          <text class="inv-st" id="inv-st" x="-62" y="22">Waiting for the amount</text>
+        </g>
+        <text class="inv-note" id="inv-note" x="200" y="428">The customer’s plan costs €124 a month.</text>
+      </svg>
+      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <div class="line" aria-hidden="true"><div class="line-block" id="line-block"></div></div>
+  <div class="stations">
+
+  <!-- STATION 01 -->
+  <section class="st" id="what" data-track-section="definition" aria-labelledby="h-what">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="st-mark" aria-hidden="true">01</div>
+        <span class="mono">What you just saw</span>
+        <h2 id="h-what">A data product is data with a team behind it.</h2>
+        <p>The team that creates the data owns it and serves it to other teams as a product: something they can find, understand and rely on without asking around.</p>
+      </div>
+      <div class="trio">
+        <div class="card">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0,52 H120" stroke="#2F3734" stroke-width="10"/><rect x="38" y="24" width="44" height="44" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="38" y="24" width="44" height="7" fill="#1C2220"/><circle cx="92" cy="18" r="7" fill="#3E4FCF"/><path d="M80,40 q12,-14 24,0" fill="#3E4FCF"/><rect x="30" y="16" width="60" height="58" rx="8" fill="none" stroke="#3E4FCF" stroke-width="2"/></svg>
+          <h3>An owner</h3>
+          <p>A named team and person answer for it. Questions go to them, not around the company.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0,52 H120" stroke="#2F3734" stroke-width="10"/><rect x="22" y="24" width="44" height="44" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="22" y="24" width="44" height="7" fill="#1C2220"/><path d="M66,36 L76,36" stroke="#1C2220" stroke-width="1.5"/><rect x="76" y="14" width="36" height="44" rx="3" fill="#fff" stroke="#1C2220" stroke-width="2"/><path d="M82,24 H106 M82,32 H102 M82,40 H106 M82,48 H96" stroke="#7C8580" stroke-width="2"/></svg>
+          <h3>Documentation</h3>
+          <p>What each field means, where it comes from and how to use it, written down next to the data.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0,48 H120" stroke="#2F3734" stroke-width="10"/><rect x="56" y="30" width="8" height="36" rx="2" fill="#1C8C77"/><rect x="22" y="40" width="16" height="16" rx="2" fill="#E7A33E" stroke="#1C2220" stroke-width="1.5"/><rect x="82" y="40" width="16" height="16" rx="2" fill="#E7A33E" stroke="#1C2220" stroke-width="1.5"/><path d="M50,16 l6,6 l12,-12" fill="none" stroke="#1C8C77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Guarantees</h3>
+          <p>Promises others can build on, like “complete by 06:00”, with checks that hold data back when a promise is broken.</p>
+        </div>
+      </div>
+      <p class="note">
+        <svg width="72" height="40" viewBox="0 0 72 40" aria-hidden="true"><rect x="2" y="12" width="16" height="16" rx="2" fill="#3E4FCF"/><path d="M18,20 Q40,4 62,8 M18,20 Q40,36 62,32" fill="none" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><rect x="58" y="2" width="12" height="12" rx="2" fill="#FBFBF6" stroke="#1C2220" stroke-width="1.5"/><rect x="58" y="26" width="12" height="12" rx="2" fill="#FBFBF6" stroke="#1C2220" stroke-width="1.5"/></svg>
+        <span>A data product can have more than one output, such as a daily table and a stream of changes. Every team reads the same output. Nobody keeps a private copy.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- STATION 02 -->
+  <section class="st" id="changes" data-track-section="what-changes" aria-labelledby="h-changes">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="st-mark" aria-hidden="true">02</div>
+        <span class="mono">What changes</span>
+        <h2 id="h-changes">Less asking around. Fewer surprises.</h2>
+      </div>
+      <div class="compare" role="table" aria-label="Today compared with a data product">
+        <div class="row" role="row"><span role="columnheader">Situation</span><span role="columnheader">Today</span><span class="a" role="columnheader">With a data product</span></div>
+        <div class="row" role="row"><span class="k" role="cell">A number looks wrong</span><span class="b" role="cell">You ask team after team. Often nobody knows.</span><span class="a" role="cell">You ask the owner listed on the product.</span></div>
+        <div class="row" role="row"><span class="k" role="cell">Who notices first</span><span class="b" role="cell">The customer.</span><span class="a" role="cell">A check at the output, before anyone reads the data.</span></div>
+        <div class="row" role="row"><span class="k" role="cell">Where the number lives</span><span class="b" role="cell">Copied into several systems that slowly drift apart.</span><span class="a" role="cell">One published output. Invoicing and Finance read the same one.</span></div>
+        <div class="row" role="row"><span class="k" role="cell">The team that makes the data</span><span class="b" role="cell">Interrupted by questions about copies they don’t control.</span><span class="a" role="cell">Clear promises to keep, and changes announced before they ship.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 03 -->
+  <section class="st" id="not" data-track-section="what-it-is-not" aria-labelledby="h-not">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="st-mark" aria-hidden="true">03</div>
+        <span class="mono">What it is not</span>
+        <h2 id="h-not">Knowing where data lives isn’t enough.</h2>
+        <p>A data catalog can tell you where the invoice amount is stored. It can’t tell you who answers for it, or whether it’s right today.</p>
+      </div>
+      <div class="not-pic card" role="img" aria-label="Left: a catalog puts a pin on each machine that holds the amount. Right: a data product puts a frame around the machines, with an owner, documentation and a quality check at the output.">
+        <svg viewBox="0 0 760 210" aria-hidden="true">
+          <text x="20" y="28" class="mono" style="font:600 12px var(--mono);letter-spacing:.08em;fill:#7C8580">DATA CATALOG</text>
+          <path d="M30,130 H340" stroke="#2F3734" stroke-width="14"/>
+          <g fill="#FBFBF6" stroke="#1C2220" stroke-width="2"><rect x="50" y="104" width="52" height="52" rx="7"/><rect x="150" y="104" width="52" height="52" rx="7"/><rect x="250" y="104" width="52" height="52" rx="7"/></g>
+          <g fill="#1C2220"><rect x="50" y="104" width="52" height="8"/><rect x="150" y="104" width="52" height="8"/><rect x="250" y="104" width="52" height="8"/></g>
+          <g fill="#7C8580"><path d="M76,96 c-10,-12 -10,-30 0,-30 c10,0 10,18 0,30z"/><path d="M176,96 c-10,-12 -10,-30 0,-30 c10,0 10,18 0,30z"/><path d="M276,96 c-10,-12 -10,-30 0,-30 c10,0 10,18 0,30z"/></g>
+          <g fill="#FBFBF6"><circle cx="76" cy="76" r="4"/><circle cx="176" cy="76" r="4"/><circle cx="276" cy="76" r="4"/></g>
+          <text x="20" y="190" style="font:500 15px var(--sans);fill:#4E5853">Here it is. Ask around if it looks wrong.</text>
+
+          <path d="M380,20 V196" stroke="#D6D8C7" stroke-width="2" stroke-dasharray="4 5"/>
+
+          <text x="420" y="28" style="font:600 12px var(--mono);letter-spacing:.08em;fill:#3E4FCF">DATA PRODUCT</text>
+          <rect x="430" y="60" width="270" height="110" rx="10" fill="rgba(62,79,207,.07)" stroke="#3E4FCF" stroke-width="2.5"/>
+          <path d="M440,112 H660" stroke="#2F3734" stroke-width="14"/>
+          <g fill="#FBFBF6" stroke="#1C2220" stroke-width="2"><rect x="470" y="86" width="52" height="52" rx="7"/><rect x="570" y="86" width="52" height="52" rx="7"/></g>
+          <g fill="#1C2220"><rect x="470" y="86" width="52" height="8"/><rect x="570" y="86" width="52" height="8"/></g>
+          <rect x="660" y="96" width="10" height="32" rx="2" fill="#1C8C77"/>
+          <rect x="690" y="100" width="40" height="24" rx="3" fill="#3E4FCF"/>
+          <rect x="430" y="44" width="70" height="18" rx="9" fill="#FBFBF6" stroke="#3E4FCF" stroke-width="1.5"/>
+          <text x="465" y="57" text-anchor="middle" style="font:600 10px var(--sans);fill:#3E4FCF">Owner</text>
+          <rect x="508" y="44" width="56" height="18" rx="9" fill="#FBFBF6" stroke="#3E4FCF" stroke-width="1.5"/>
+          <text x="536" y="57" text-anchor="middle" style="font:600 10px var(--sans);fill:#3E4FCF">Docs</text>
+          <rect x="572" y="44" width="70" height="18" rx="9" fill="#FBFBF6" stroke="#3E4FCF" stroke-width="1.5"/>
+          <text x="607" y="57" text-anchor="middle" style="font:600 10px var(--sans);fill:#3E4FCF">Promises</text>
+          <text x="420" y="196" style="font:500 15px var(--sans);fill:#4E5853">Lena answers for it. Checked at 06:00.</text>
+        </svg>
+      </div>
+      <ul class="not-list">
+        <li><b>A catalog entry</b>It shows where data is. It doesn’t make anyone responsible for it.</li>
+        <li><b>A table in the warehouse</b>Loading data somewhere doesn’t give it an owner, documentation or checks.</li>
+        <li><b>A dashboard</b>Dashboards read data products. They aren’t one.</li>
+        <li><b>An export for one team</b>A copy starts drifting from the original the day it’s made.</li>
+        <li><b>A project</b>Projects end. A product is kept up for as long as others rely on it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STATION 04 -->
+  <section class="st" id="mesh" data-track-section="data-mesh" aria-labelledby="h-mesh">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="st-mark" aria-hidden="true">04</div>
+        <span class="mono">Where it fits</span>
+        <h2 id="h-mesh">One of four ideas in data mesh</h2>
+        <p>Data mesh, described by Zhamak Dehghani, is a way to run data in large organisations. Data products sit at its centre.</p>
+      </div>
+      <div class="mesh">
+        <div class="card" role="img" aria-label="Three data products, owned by Sales, Billing and Logistics, standing on a shared platform under a strip of shared rules. Billing's product reads from Sales' output; Finance reads from Billing's output.">
+          <svg viewBox="0 0 440 250" aria-hidden="true">
+            <rect x="10" y="10" width="420" height="26" rx="5" fill="none" stroke="#7C8580" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="22" y="28" style="font:600 11px var(--mono);letter-spacing:.06em;fill:#4E5853">SHARED RULES: NAMES · ACCESS · CHECKS</text>
+            <circle cx="412" cy="23" r="10" fill="#1C2220"/><text x="412" y="27" text-anchor="middle" style="font:700 11px var(--mono);fill:#fff">4</text>
+
+            <g>
+              <rect x="16" y="62" width="120" height="110" rx="9" fill="rgba(28,34,32,.03)" stroke="#7C8580" stroke-width="1.5"/>
+              <text x="26" y="82" style="font:700 11px var(--sans);fill:#1C2220">Orders</text><text x="26" y="96" style="font:500 10px var(--mono);fill:#7C8580">Sales</text>
+              <rect x="50" y="112" width="44" height="44" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="50" y="112" width="44" height="7" fill="#1C2220"/>
+              <rect x="130" y="126" width="12" height="16" rx="2" fill="#3E4FCF"/>
+            </g>
+            <g>
+              <rect x="160" y="62" width="120" height="110" rx="9" fill="rgba(62,79,207,.07)" stroke="#3E4FCF" stroke-width="2.5"/>
+              <text x="170" y="82" style="font:700 11px var(--sans);fill:#3E4FCF">Invoice amounts</text><text x="170" y="96" style="font:500 10px var(--mono);fill:#3E4FCF">Billing</text>
+              <rect x="198" y="112" width="44" height="44" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="198" y="112" width="44" height="7" fill="#1C2220"/>
+              <rect x="274" y="126" width="12" height="16" rx="2" fill="#3E4FCF"/>
+              <circle cx="268" cy="70" r="10" fill="#3E4FCF"/><text x="268" y="74" text-anchor="middle" style="font:700 11px var(--mono);fill:#fff">2</text>
+            </g>
+            <g>
+              <rect x="304" y="62" width="120" height="110" rx="9" fill="rgba(28,34,32,.03)" stroke="#7C8580" stroke-width="1.5"/>
+              <text x="314" y="82" style="font:700 11px var(--sans);fill:#1C2220">Shipments</text><text x="314" y="96" style="font:500 10px var(--mono);fill:#7C8580">Logistics</text>
+              <rect x="342" y="112" width="44" height="44" rx="6" fill="#FBFBF6" stroke="#1C2220" stroke-width="2"/><rect x="342" y="112" width="44" height="7" fill="#1C2220"/>
+              <rect x="418" y="126" width="12" height="16" rx="2" fill="#3E4FCF"/>
+            </g>
+            <path d="M142,134 H198" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <circle cx="150" cy="70" r="10" fill="#1C2220"/><text x="150" y="74" text-anchor="middle" style="font:700 11px var(--mono);fill:#fff">1</text>
+            <path d="M280,142 Q290,186 236,200" fill="none" stroke="#3E4FCF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <rect x="206" y="190" width="30" height="22" rx="4" fill="#FBFBF6" stroke="#1C2220" stroke-width="1.5"/>
+            <text x="200" y="205" text-anchor="end" style="font:500 10px var(--mono);fill:#4E5853">Finance report reads it</text>
+
+            <rect x="10" y="218" width="420" height="26" rx="5" fill="#D6D8C7"/>
+            <text x="22" y="236" style="font:600 11px var(--mono);letter-spacing:.06em;fill:#4E5853">SELF-SERVE PLATFORM</text>
+            <circle cx="412" cy="231" r="10" fill="#1C2220"/><text x="412" y="235" text-anchor="middle" style="font:700 11px var(--mono);fill:#fff">3</text>
+          </svg>
+        </div>
+        <ol>
+          <li><span class="n">1</span><div><h3>Domain ownership</h3><p>The teams closest to the data own it. Sales owns orders, Billing owns invoice amounts.</p></div></li>
+          <li class="here"><span class="n">2</span><div><h3>Data as a product</h3><p>Each team serves its data to others with an owner, documentation and guarantees. This page.</p></div></li>
+          <li><span class="n">3</span><div><h3>Self-serve data platform</h3><p>Shared tools so every team can publish, check and monitor its products without building that alone.</p></div></li>
+          <li><span class="n">4</span><div><h3>Federated governance</h3><p>A small set of rules all teams agree on, like naming and access, checked automatically.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 05 -->
+  <section class="st" id="start" data-track-section="how-to-start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="st-mark" aria-hidden="true">05</div>
+        <span class="mono">How to start</span>
+        <h2 id="h-start">Start with one product, not a programme.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="sq">1</span><h3>Pick data that hurts</h3><p>One dataset people keep asking about, like invoice amounts.</p></li>
+        <li><span class="sq">2</span><h3>Name the owner</h3><p>The team that creates the data, and one person in it.</p></li>
+        <li><span class="sq">3</span><h3>Write down the fields</h3><p>What each one means and where it comes from. One page is enough.</p></li>
+        <li><span class="sq">4</span><h3>Agree two or three promises</h3><p>When it’s complete, and what it’s checked against.</p></li>
+        <li><span class="sq">5</span><h3>Check, then share</h3><p>Add checks at the output and let one team read it. Listen to what they ask.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- END OF LINE -->
+  <section class="st cta" id="demo" data-track-section="final-cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <div class="st-mark" aria-hidden="true" style="background:var(--amber)">✓</div>
+          <h2 id="h-cta">Want your first data product running this quarter?</h2>
+          <p>Orrikin gives each team one place to publish its data products, write down owners and promises, and check them before anyone reads the data.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://orrikin.example/demo" data-fake-door="Demo request" data-track-cta="demo-final">Request a demo</a>
+          <a class="btn" href="https://orrikin.example/product" data-fake-door="Orrikin product page" data-track-cta="product-final">See the product</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Orrikin · a fictional company, made for a design exercise.</span>
+    <span><a href="#top" data-track-cta="footer-back-to-floor">Back to the factory floor</a> · <a href="https://orrikin.example/guide" data-fake-door="Data products guide" data-track-cta="footer-guide">Full guide</a></span>
+  </div>
+</footer>
+
+<!-- product card -->
+<dialog id="card" aria-labelledby="card-title">
+  <div class="dlg-h">
+    <div><span class="mono">Data product · Billing domain</span><h2 id="card-title">Invoice amounts</h2></div>
+    <button class="x" type="button" data-close aria-label="Close" data-track-tap="close-card">×</button>
+  </div>
+  <div class="dlg-b">
+    <h3>Owner</h3>
+    <div class="owner-row"><span class="avatar" aria-hidden="true">LM</span><div><b>Lena Marsh</b>, product owner<br><span style="color:var(--ink-2);font-size:15px">Billing team · questions answered within one working day</span></div></div>
+    <h3>What the fields mean</h3>
+    <table class="fields">
+      <tr><td>invoice_id</td><td>The invoice number the customer sees.</td></tr>
+      <tr><td>amount_due</td><td>What the customer pays, in euros, VAT included.</td></tr>
+      <tr><td>plan_price</td><td>Monthly price of the customer’s plan on the invoice date.</td></tr>
+      <tr><td>computed_at</td><td>When the pricing job produced this amount.</td></tr>
+    </table>
+    <h3>Promises</h3>
+    <ul class="promises">
+      <li>Yesterday’s amounts complete by 06:00.</li>
+      <li>Every total checked against plan price and recorded payments.</li>
+      <li>Field changes announced 30 days ahead.</li>
+    </ul>
+    <h3>Outputs</h3>
+    <p style="font-size:15px">Daily table <code>invoice_amounts</code> and a stream of <code>amount_changed</code> events. Invoicing and Finance read these same outputs; neither keeps a copy.</p>
+    <h3>Today</h3>
+    <p class="status">05:12 check failed on invoice #4471: amount was 10× the plan price. Held back, Lena alerted. 05:31 pricing rule fixed, amount passed, invoice sent at €124.00.</p>
+    <h3>Read more</h3>
+    <div class="links">
+      <a href="https://orrikin.example/guide/owners" data-fake-door="Guide: owning a data product" data-track-cta="card-owners">What owners do →</a>
+      <a href="https://orrikin.example/guide/promises" data-fake-door="Guide: writing promises" data-track-cta="card-promises">Writing promises →</a>
+      <a href="https://orrikin.example/guide/data-mesh" data-fake-door="Guide: data mesh" data-track-cta="card-mesh">Data mesh in 5 minutes →</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- fake door -->
+<dialog id="soon" aria-labelledby="soon-title">
+  <div class="dlg-h">
+    <div><span class="mono" id="soon-page">Coming soon</span><h2 id="soon-title">This page isn’t ready yet</h2></div>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <div class="dlg-b">
+    <p>We’re still building it. Your click tells us it’s worth building first.</p>
+    <p style="margin-top:14px"><button class="btn" type="button" data-close>Back to the page</button></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- tracking hooks (no network) ---------- */
+var track = window.lpTrack = {
+  events: [],
+  push: function(type, data){
+    var e = Object.assign({type:type, t:Date.now()}, data||{});
+    this.events.push(e);
+    document.dispatchEvent(new CustomEvent('lp:track', {detail:e}));
+  }
+};
+var started = false, completed = false;
+function interactionStart(){ if(!started){ started = true; track.push('interaction_start'); document.body.dataset.interaction = 'started'; } }
+
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-track-cta]');
+  if (el) track.push('cta_click', {cta: el.getAttribute('data-track-cta')});
+  var fd = ev.target.closest('[data-fake-door]');
+  if (fd){ ev.preventDefault(); openSoon(fd.getAttribute('data-fake-door')); }
+});
+
+// time per section + scroll depth
+var dwell = {};
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    var id = en.target.getAttribute('data-track-section');
+    if (en.isIntersecting){ dwell[id] = Date.now(); track.push('section_enter', {section:id}); }
+    else if (dwell[id]){ track.push('section_leave', {section:id, ms: Date.now()-dwell[id]}); delete dwell[id]; }
+  });
+}, {threshold:0.4});
+document.querySelectorAll('[data-track-section]').forEach(function(s){ io.observe(s); });
+var depthMarks = [25,50,75,100], depthHit = {};
+function scrollDepth(){
+  var h = document.documentElement.scrollHeight - innerHeight;
+  var p = h > 0 ? Math.round(scrollY / h * 100) : 100;
+  depthMarks.forEach(function(m){ if (p >= m && !depthHit[m]){ depthHit[m] = 1; track.push('scroll_depth', {percent:m}); } });
+}
+
+/* ---------- dialogs ---------- */
+var card = document.getElementById('card'), soon = document.getElementById('soon');
+function openDlg(d){ if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open',''); }
+function closeDlg(d){ if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+document.querySelectorAll('dialog').forEach(function(d){
+  d.addEventListener('click', function(ev){ if (ev.target === d || ev.target.closest('[data-close]')) closeDlg(d); });
+});
+function openSoon(name){
+  document.getElementById('soon-page').textContent = 'Coming soon · ' + name;
+  if (card.open) closeDlg(card);
+  openDlg(soon);
+  track.push('fake_door', {page:name});
+}
+function openCard(source){
+  interactionStart();
+  openDlg(card);
+  if (!completed){ completed = true; document.body.dataset.interaction = 'completed'; }
+  track.push('interaction_complete', {source:source});
+}
+
+/* ---------- floor ---------- */
+var NS = 'http://www.w3.org/2000/svg';
+var svg = document.getElementById('floor'), stage = document.getElementById('stage');
+var M = {
+  orders:   {x:60,  y:88,  name:'Orders',      team:'Sales ops',    row:1},
+  pricing:  {x:200, y:88,  name:'Pricing job', team:'no owner',     row:1},
+  billing:  {x:340, y:88,  name:'Billing',     team:'Billing',      row:1},
+  warehouse:{x:340, y:236, name:'Warehouse',   team:'Data team',    row:2, mode:'w'},
+  finance:  {x:340, y:236, name:'Finance',     team:'reports',      row:2, mode:'d'},
+  invoicing:{x:200, y:236, name:'Invoicing',   team:'Finance IT',   row:2},
+  invoice:  {x:200, y:372, row:3}
+};
+var TODAY = {
+  invoicing:{who:'Invoicing · Finance IT', say:'We print what the warehouse gives us. Ask the data team.', to:'warehouse'},
+  warehouse:{who:'Warehouse · Data team', say:'Not us, we only copy it from billing.', to:'billing'},
+  billing:  {who:'Billing team', say:'We don’t calculate it. The pricing job does.', to:'pricing'},
+  pricing:  {who:'Pricing job · no owner', say:'Whoever built this left last year. Sales might know?', to:'orders'},
+  orders:   {who:'Orders · Sales ops', say:'Totals aren’t ours. Ask the data team.', to:'warehouse'},
+  invoice:  {who:'The customer', say:'My plan is €124 a month. Why does this say €1,240?'}
+};
+var TEAM_WITH = {orders:'Sales', pricing:'Billing', billing:'Billing', invoicing:'Finance IT'};
+var askedSet = {};
+var WITH = {
+  orders:   {who:'Orders · Sales team', say:'Orders is our own data product. Amounts belong to Billing: tap their frame.'},
+  invoicing:{who:'Invoicing · Finance IT', say:'We read Invoice amounts. If a number looks off, we ask Lena.'},
+  finance:  {who:'Finance reports', say:'We read the same output as Invoicing. No copy of our own.'},
+  invoice:  {who:'The customer', say:'€124.00. That’s right.'}
+};
+
+// build machines
+var mg = document.getElementById('machines');
+['orders','pricing','billing','warehouse','finance','invoicing'].forEach(function(id){
+  var m = M[id];
+  var g = document.createElementNS(NS,'g');
+  g.setAttribute('class','machine' + (m.mode==='w' ? ' w-only' : m.mode==='d' ? ' d-only' : ''));
+  g.setAttribute('transform','translate('+m.x+','+m.y+')');
+  g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+  g.setAttribute('aria-label','Ask ' + m.name);
+  g.setAttribute('data-id', id);
+  g.setAttribute('data-track-tap','tap:' + id);
+  g.innerHTML =
+    '<rect class="m-hit" x="-38" y="-38" width="76" height="76"/>' +
+    '<rect class="m-body" x="-32" y="-32" width="64" height="64" rx="8"/>' +
+    '<rect class="m-strip" x="-31" y="-31" width="62" height="9" rx="1"/>' +
+    '<circle class="m-led" cx="22" cy="-26.5" r="2.6"/>' +
+    '<text class="m-name" y="3">' + m.name + '</text>' +
+    '<text class="m-team" y="18">' + m.team + '</text>' +
+    (m.mode==='d' ? '' : '<g class="ask-g w-only"><circle class="ask" cx="30" cy="-30" r="9"/><text class="ask-t" x="30" y="-26">?</text></g>');
+  mg.appendChild(g);
+  m.el = g;
+});
+M.invoice.el = document.getElementById('invoice');
+
+// bubble
+var bubble = document.getElementById('bubble'), bubbleTimer;
+function say(id, who, text, alert){
+  var m = M[id];
+  bubble.className = 'bubble' + (alert ? ' alert' : '');
+  bubble.innerHTML = '<span class="who"></span><span class="txt"></span>';
+  bubble.querySelector('.who').textContent = who;
+  bubble.querySelector('.txt').textContent = text;
+  var s = svg.getBoundingClientRect(), st = stage.getBoundingClientRect();
+  var k = s.width / 400, ox = s.left - st.left, oy = s.top - st.top;
+  var above = m.row !== 1;
+  var cx = ox + m.x * k;
+  var my = m.y - 12; // viewBox starts at y=12
+  var y = above ? oy + (my - (m.row===3 ? 40 : 38)) * k : oy + (my + 38) * k;
+  bubble.style.left = '0px'; bubble.style.top = '0px';
+  var w = bubble.offsetWidth, h = bubble.offsetHeight;
+  var left = Math.max(6, Math.min(st.width - w - 6, cx - w/2));
+  bubble.style.left = left + 'px';
+  bubble.style.top = (above ? y - h - 8 : y + 8) + 'px';
+  bubble.style.setProperty('--px', Math.max(14, Math.min(w-14, cx - left)) + 'px');
+  bubble.classList.add(above ? 'above' : 'below', 'show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(function(){ bubble.classList.remove('show'); }, 4200);
+}
+
+// trails (today mode)
+var trailsG = document.getElementById('trails'), drawn = {};
+function trail(from, to){
+  var key = from + '>' + to; if (drawn[key]) return; drawn[key] = 1;
+  var a = M[from], b = M[to];
+  var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx,dy) || 1;
+  var ux = dx/len, uy = dy/len;
+  var sx = a.x + ux*36, sy = a.y + uy*36, ex = b.x - ux*40, ey = b.y - uy*40;
+  var nx = -uy, ny = ux, bend = Math.min(60, len*0.28);
+  var cx = (sx+ex)/2 + nx*bend, cy = (sy+ey)/2 + ny*bend;
+  var p = document.createElementNS(NS,'path');
+  p.setAttribute('class','trail');
+  p.setAttribute('d','M'+sx+','+sy+' Q'+cx+','+cy+' '+ex+','+ey);
+  p.setAttribute('marker-end','url(#arr)');
+  trailsG.appendChild(p);
+}
+
+// counter + hint
+var asked = 0, countEl = document.getElementById('count'), hint = document.getElementById('hint');
+var toggle = document.querySelector('.toggle');
+function setHint(t){ hint.textContent = t; }
+
+/* ---------- blocks ---------- */
+var blocksG = document.getElementById('blocks');
+var routeToday = document.getElementById('route-today'), routeWith = document.getElementById('route-with');
+var LT = routeToday.getTotalLength(), LW = routeWith.getTotalLength();
+var blocks = [], mode = 'today', SPEED = 52;
+function makeBlock(kind){
+  var g = document.createElementNS(NS,'g');
+  if (kind === 'w'){
+    g.innerHTML = '<g class="bk"><path class="blk-w" d="M-8,-8 H4 L8,-4 V8 H-8 Z"/><path class="blk-x" d="M-3,-3 L3,3 M3,-3 L-3,3"/></g>';
+  } else {
+    g.innerHTML = '<g class="bk"><rect class="blk-a" x="-8" y="-8" width="16" height="16" rx="2.5"/></g>';
+  }
+  blocksG.appendChild(g);
+  return g;
+}
+function place(b){
+  var p = b.route.getPointAtLength(Math.min(b.d, b.len));
+  b.g.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')');
+}
+function addBlock(kind, route, d, opts){
+  opts = opts || {};
+  var b = {g:makeBlock(kind), kind:kind, route:route, len:route.getTotalLength(), d:d||0, stopAt:opts.stopAt, onStop:opts.onStop, onEnd:opts.onEnd, stopped:false};
+  blocks.push(b); place(b); return b;
+}
+function removeBlock(b){ if (b.g.parentNode) b.g.parentNode.removeChild(b.g); blocks = blocks.filter(function(x){return x!==b;}); }
+function clearBlocks(){ blocks.slice().forEach(removeBlock); }
+function step(dt){
+  blocks.slice().forEach(function(b){
+    if (b.stopped) return;
+    var target = b.stopAt != null ? b.stopAt : b.len;
+    b.d += (mode === 'with' ? 85 : SPEED) * dt;
+    if (b.d >= target){
+      b.d = target; place(b); b.stopped = true;
+      if (b.stopAt != null){ b.onStop && b.onStop(b); }
+      else { b.onEnd && b.onEnd(b); removeBlock(b); }
+      return;
+    }
+    place(b);
+  });
+}
+function jump(b){ b.d = b.stopAt != null ? b.stopAt : b.len; place(b); }
+
+// invoice
+var invAmt = document.getElementById('inv-amt'), invSt = document.getElementById('inv-st'), invNote = document.getElementById('inv-note');
+function invoice(amount, cls, status){
+  invAmt.textContent = amount; invAmt.setAttribute('class','inv-amt' + (cls ? ' '+cls : '')); invSt.textContent = status;
+}
+
+/* ---------- modes ---------- */
+var spawnAcc = 0, seqTimers = [];
+function clearSeq(){ seqTimers.forEach(clearTimeout); seqTimers = []; }
+function later(fn, ms){ seqTimers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms)); }
+
+function startToday(){
+  clearSeq(); clearBlocks();
+  invoice('€ —', '', 'Waiting for the amount');
+  invNote.textContent = 'The customer’s plan costs €124 a month.';
+  [70, 210, 330, 450].forEach(function(d){ addBlock('a', routeToday, d, {}); });
+  var wrong = addBlock('w', routeToday, LT - 150, {onEnd: function(){
+    invoice('€1,240.00', 'bad', 'Sent to customer');
+    invNote.textContent = 'The customer expected €124.00.';
+  }});
+  if (reduce){ wrong.onEnd(); removeBlock(wrong); }
+}
+function startWith(){
+  clearSeq(); clearBlocks();
+  var gate = document.getElementById('gate'), owner = document.getElementById('owner'), gateLbl = document.getElementById('gate-lbl');
+  gateLbl.textContent = 'quality check'; gateLbl.setAttribute('class','lbl');
+  gate.setAttribute('class','gate'); owner.setAttribute('class','owner');
+  invoice('€ —', '', 'Waiting for Invoice amounts');
+  invNote.textContent = 'Same day, same bug. Watch the frame.';
+  setHint('The machines that make the amount are now one data product, owned by Lena in Billing. Watch the check at its edge.');
+  later(function(){
+    var w = addBlock('w', routeWith, 0, {stopAt: LW - 26, onStop: function(b){
+      gate.setAttribute('class','gate fail');
+      b.g.firstChild.setAttribute('class','bk shake');
+      owner.setAttribute('class','owner alert');
+      invoice('On hold', '', 'Not sent: failed check');
+      invNote.textContent = 'The customer never sees the wrong number.';
+      gateLbl.textContent = 'check failed · Lena alerted'; gateLbl.setAttribute('class','lbl fail');
+      setHint('The check caught an amount 10× the plan price and held it back. Lena, the owner, got the alert, not the customer.');
+      track.push('demo_step', {step:'check_failed'});
+      later(function(){
+        removeBlock(b);
+        owner.setAttribute('class','owner');
+        var ok = addBlock('a', routeWith, 0, {stopAt: LW, onStop: function(){
+          gate.setAttribute('class','gate pass');
+          gateLbl.textContent = 'check passed'; gateLbl.setAttribute('class','lbl pass');
+          invoice('€124.00', 'good', 'Sent after the check');
+          invNote.textContent = 'Caught before the customer. Tap the blue frame.';
+          setHint('Lena fixed the pricing rule before the customer noticed. Tap the frame to see what this data product promises.');
+          track.push('demo_step', {step:'check_passed'});
+        }});
+        if (reduce) { jump(ok); ok.stopped = true; ok.onStop(ok); }
+      }, 2200);
+    }});
+    if (reduce){ jump(w); w.stopped = true; w.onStop(w); }
+  }, 700);
+}
+function setMode(next){
+  if (next === mode) return;
+  mode = next;
+  stage.classList.toggle('mode-with', mode === 'with');
+  document.getElementById('btn-today').setAttribute('aria-pressed', mode === 'today');
+  document.getElementById('btn-with').setAttribute('aria-pressed', mode === 'with');
+  document.getElementById('stage-tag').textContent = mode === 'with' ? 'With data products' : 'Today';
+  document.getElementById('count-label').textContent = mode === 'with' ? 'People to ask' : 'People asked';
+  countEl.textContent = mode === 'with' ? '1' : asked;
+  toggle.classList.remove('nudge');
+  bubble.classList.remove('show');
+  document.getElementById('product').setAttribute('tabindex', mode === 'with' ? '0' : '-1');
+  M.finance.el.setAttribute('tabindex', mode === 'with' ? '0' : '-1');
+  Object.keys(TEAM_WITH).forEach(function(id){
+    M[id].el.querySelector('.m-team').textContent = mode === 'with' ? TEAM_WITH[id] : M[id].team;
+    M[id].el.classList.toggle('asked', mode === 'today' && askedSet[id] === 1);
+  });
+  M.warehouse.el.setAttribute('tabindex', mode === 'with' ? '-1' : '0');
+  if (mode === 'with') startWith();
+  else { setHint(asked ? 'Back to today. The trail is still there.' : 'The invoice says €1,240.00. Tap a machine to ask where that number came from.'); startToday(); }
+  track.push('mode', {mode:mode});
+}
+document.getElementById('btn-today').addEventListener('click', function(){ interactionStart(); setMode('today'); });
+document.getElementById('btn-with').addEventListener('click', function(){ interactionStart(); setMode('with'); });
+
+/* ---------- taps ---------- */
+function tapMachine(id){
+  interactionStart();
+  if (mode === 'today'){
+    var r = TODAY[id];
+    say(id, r.who, r.say);
+    if (id !== 'invoice'){
+      asked++; countEl.textContent = asked;
+      M[id].el.classList.add('asked'); askedSet[id] = 1;
+      if (r.to) trail(id, r.to);
+      track.push('ask', {machine:id, asked:asked});
+      if (asked === 3) { setHint('Three people, three different answers, and nobody owns the number. Switch the line to “With data products”.'); toggle.classList.add('nudge'); }
+      else if (asked >= 5) { setHint('You’re back where you started. Try “With data products”.'); toggle.classList.add('nudge'); }
+      else if (asked < 3) setHint('Asked ' + asked + '. Keep following the trail.');
+    }
+  } else {
+    if (id === 'pricing' || id === 'billing') return openCard('machine:' + id);
+      var w = WITH[id]; if (w) say(id, w.who, w.say);
+    track.push('tap_with', {machine:id});
+  }
+}
+function bindTap(el, fn){
+  el.addEventListener('click', fn);
+  el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(e); } });
+}
+Object.keys(M).forEach(function(id){ bindTap(M[id].el, function(e){ e.stopPropagation(); tapMachine(id); }); });
+bindTap(document.getElementById('product'), function(){ if (mode === 'with') openCard('frame'); });
+
+/* ---------- loop ---------- */
+var visible = true, last = 0;
+function frame(t){
+  var dt = last ? Math.min(0.05, (t - last)/1000) : 0; last = t;
+  if (visible && !reduce){
+    step(dt);
+    if (mode === 'today'){
+      spawnAcc += dt;
+      if (spawnAcc > 2.4){ spawnAcc = 0; addBlock('a', routeToday, 0, {}); }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+new IntersectionObserver(function(en){
+  visible = en[0].isIntersecting; last = 0;
+  stage.classList.toggle('paused', !visible);
+}).observe(stage);
+document.addEventListener('visibilitychange', function(){ last = 0; });
+
+document.getElementById('product').setAttribute('tabindex','-1');
+M.finance.el.setAttribute('tabindex','-1');
+startToday();
+if (!reduce) requestAnimationFrame(frame);
+
+/* ---------- page belt follows scroll ---------- */
+var line = document.querySelector('.line'), lineBlock = document.getElementById('line-block'), ticking = false;
+function onScroll(){
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    ticking = false;
+    var r = line.getBoundingClientRect();
+    var p = (innerHeight * 0.45 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    lineBlock.style.setProperty('--y', (p * (r.height - 20)).toFixed(1) + 'px');
+    scrollDepth();
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', function(){ onScroll(); bubble.classList.remove('show'); });
+onScroll();
+})();
+</script>
+</body>
+</html>
