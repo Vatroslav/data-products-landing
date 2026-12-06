@@ -277,7 +277,7 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
     <nav aria-label="Main">
       <a class="navlink" href="#what" data-track-cta="nav-definition">What it is</a>
       <a class="navlink" href="#start" data-track-cta="nav-start">How to start</a>
-      <a class="btn" href="https://orrikin.example/demo" data-fake-door="Demo request" data-track-cta="demo-header">Request a demo</a>
+      <a class="btn" href="#" data-fake-door="Demo request" data-track-cta="demo-header">Request a demo</a>
     </nav>
   </div>
 </header>
@@ -565,8 +565,8 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
           <p>Orrikin gives each team one place to publish its data products, write down owners and promises, and check them before anyone reads the data.</p>
         </div>
         <div class="actions">
-          <a class="btn primary" href="https://orrikin.example/demo" data-fake-door="Demo request" data-track-cta="demo-final">Request a demo</a>
-          <a class="btn" href="https://orrikin.example/product" data-fake-door="Orrikin product page" data-track-cta="product-final">See the product</a>
+          <a class="btn primary" href="#" data-fake-door="Demo request" data-track-cta="demo-final">Request a demo</a>
+          <a class="btn" href="#" data-fake-door="Orrikin product page" data-track-cta="product-final">See the product</a>
         </div>
       </div>
     </div>
@@ -577,7 +577,7 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
 <footer>
   <div class="wrap">
     <span>Orrikin · a fictional company, made for a design exercise.</span>
-    <span><a href="#top" data-track-cta="footer-back-to-floor">Back to the factory floor</a> · <a href="https://orrikin.example/guide" data-fake-door="Data products guide" data-track-cta="footer-guide">Full guide</a></span>
+    <span><a href="#top" data-track-cta="footer-back-to-floor">Back to the factory floor</a> · <a href="#" data-fake-door="Data products guide" data-track-cta="footer-guide">Full guide</a></span>
   </div>
 </footer>
 
@@ -609,9 +609,9 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
     <p class="status">05:12 check failed on invoice #4471: amount was 10× the plan price. Held back, Lena alerted. 05:31 pricing rule fixed, amount passed, invoice sent at €124.00.</p>
     <h3>Read more</h3>
     <div class="links">
-      <a href="https://orrikin.example/guide/owners" data-fake-door="Guide: owning a data product" data-track-cta="card-owners">What owners do →</a>
-      <a href="https://orrikin.example/guide/promises" data-fake-door="Guide: writing promises" data-track-cta="card-promises">Writing promises →</a>
-      <a href="https://orrikin.example/guide/data-mesh" data-fake-door="Guide: data mesh" data-track-cta="card-mesh">Data mesh in 5 minutes →</a>
+      <a href="#" data-fake-door="Guide: owning a data product" data-track-cta="card-owners">What owners do →</a>
+      <a href="#" data-fake-door="Guide: writing promises" data-track-cta="card-promises">Writing promises →</a>
+      <a href="#" data-fake-door="Guide: data mesh" data-track-cta="card-mesh">Data mesh in 5 minutes →</a>
     </div>
   </div>
 </dialog>
@@ -619,11 +619,11 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
 <!-- fake door -->
 <dialog id="soon" aria-labelledby="soon-title">
   <div class="dlg-h">
-    <div><span class="mono" id="soon-page">Coming soon</span><h2 id="soon-title">This page isn’t ready yet</h2></div>
+    <div><span class="mono" id="soon-page">Orrikin</span><h2 id="soon-title">This link doesn’t lead anywhere</h2></div>
     <button class="x" type="button" data-close aria-label="Close">×</button>
   </div>
   <div class="dlg-b">
-    <p>We’re still building it. Your click tells us it’s worth building first.</p>
+    <p>This landing page was made as part of a hiring process. Orrikin isn’t a real company, so its other pages don’t exist.</p>
     <p style="margin-top:14px"><button class="btn" type="button" data-close>Back to the page</button></p>
   </div>
 </dialog>
@@ -677,7 +677,7 @@ document.querySelectorAll('dialog').forEach(function(d){
   d.addEventListener('click', function(ev){ if (ev.target === d || ev.target.closest('[data-close]')) closeDlg(d); });
 });
 function openSoon(name){
-  document.getElementById('soon-page').textContent = 'Coming soon · ' + name;
+  document.getElementById('soon-page').textContent = name;
   if (card.open) closeDlg(card);
   openDlg(soon);
   track.push('fake_door', {page:name});
