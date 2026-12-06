@@ -51,6 +51,11 @@ header nav .btn{padding:9px 14px;font-size:14px}
 /* red arrow from the heading's question mark to the factory floor (wide screens only) */
 .cue{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 .cue path{fill:none;stroke:var(--coral);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.cue-t{font:650 15px var(--sans);fill:var(--coral);text-anchor:middle}
+/* the same words as plain text: on phones above the floor, on narrow two-column screens under the heading */
+.tap-cue{display:none;margin:12px 0 0;color:var(--coral);font-weight:650;font-size:16px}
+.hero.cue-narrow .tap-cue{display:block}
+.hero.cue-narrow .cue{visibility:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
 .hero-copy .mono{color:var(--indigo);margin-bottom:14px;display:block}
 .hero-copy .lead{margin-top:14px;color:var(--ink-2);font-size:18px;max-width:30em}
@@ -77,10 +82,11 @@ header nav .btn{padding:9px 14px;font-size:14px}
   .hero-copy .mono{order:1;margin-bottom:-4px}
   .hero-copy h1{order:2;font-size:27px}
   .hero-copy .lead{display:none}
-  .controls{order:3;margin-top:0;gap:10px 14px}
+  .tap-cue{display:block;order:3;margin:0}
   .stage{order:4;margin-top:6px}
-  .hint{order:5;margin-top:4px;min-height:0;font-size:15.5px}
-  .skip{order:6;margin-top:0}
+  .hint{order:5;margin-top:4px;min-height:4.7em;font-size:15.5px}
+  .controls{order:6;margin-top:0;gap:10px 14px}
+  .skip{order:7;margin-top:0}
   .toggle button{font-size:13.5px;padding:9px 10px}
   .counter{font-size:15px}.counter b{font-size:22px}
   .stage{box-shadow:4px 4px 0 var(--ink)}
@@ -279,11 +285,12 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
 <span id="top"></span>
 <!-- STATION 00: the interaction -->
 <section class="hero" data-track-section="interaction" aria-labelledby="h-hero">
-  <svg class="cue" id="cue" aria-hidden="true"><path id="cue-line"/><path id="cue-head"/></svg>
+  <svg class="cue" id="cue" aria-hidden="true"><path id="cue-line"/><path id="cue-head"/><text class="cue-t" id="cue-text"></text></svg>
   <div class="wrap">
     <div class="hero-copy">
       <span class="mono">What is a data product?</span>
       <h1 id="h-hero">A customer got the wrong invoice. Who can tell you why<span id="q-mark">?</span></h1>
+      <p class="tap-cue" id="tap-cue" aria-hidden="true"></p>
       <p class="lead">This is how data moves through most companies: from system to system, team to team. Tap the machines to ask where the amount came from.</p>
       <div class="controls">
         <div class="toggle" role="group" aria-label="How the line is run">
@@ -984,15 +991,23 @@ function onScroll(){
 }
 /* ---------- red arrow: heading's question mark -> factory floor ---------- */
 var hero = document.querySelector('.hero'), qMark = document.getElementById('q-mark'), cue = document.getElementById('cue');
+var tapCue = document.getElementById('tap-cue'), cueText = document.getElementById('cue-text'), lead = document.querySelector('.hero-copy .lead');
 var wide = window.matchMedia('(min-width:861px)');
+var CUE = (window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click') + ' a team to ask';
+cueText.textContent = CUE;
 function placeCue(){
-  if (!wide.matches) return; // CSS hides the arrow when the floor sits under the heading
-  var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  tapCue.textContent = CUE;
+  if (!wide.matches){ hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
+  var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect(), l = lead.getBoundingClientRect();
   var sx = q.right - h.left + 12, sy = q.top - h.top + q.height * 0.5;
   var ex = s.left - h.left - 14;
-  var ey = Math.max(s.top - h.top + 40, Math.min(s.bottom - h.top - 40, sy + 14));
-  if (ex - sx < 50){ cue.style.visibility = 'hidden'; return; }
-  cue.style.visibility = '';
+  var ey = Math.max(s.top - h.top + 40, Math.min(s.bottom - h.top - 40, sy));
+  // the words go under the arrow; if they don't fit between the heading and the floor, show them under the heading instead
+  var fits = ex - sx >= cueText.getComputedTextLength() + 12 && sy + 30 <= l.top - h.top;
+  hero.classList.toggle('cue-narrow', !fits);
+  if (!fits){ tapCue.textContent = CUE + ' →'; return; }
+  cueText.setAttribute('x', ((sx + ex) / 2).toFixed(1));
+  cueText.setAttribute('y', (sy + 26).toFixed(1));
   var cx = (sx + ex) / 2, cy = Math.min(sy, ey) - Math.min(70, (ex - sx) * 0.35);
   document.getElementById('cue-line').setAttribute('d', 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1));
   var a = Math.atan2(ey - cy, ex - cx), L = 14, sp = 0.5;
