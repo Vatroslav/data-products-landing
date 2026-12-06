@@ -94,18 +94,21 @@ data product even when they don't know it - and there are many such companies. F
 is where we fit.
 
 So our goal is for the visitor to learn that the data product approach is something they need in their company, and
-then to go from this site to our product's site, where they can continue to a purchase. The main conversion we then
-measure is the number of licences bought by people who came from this site. It's not enough to look only at the
-number of visitors who went from the educational site to the sales site, because if they don't buy the product, we get
-nothing out of it, and we need to investigate why they don't buy and whether the educational site is sending the wrong
-type of visitor. But we need to take into account that people often won't buy a licence right away when they visit;
-it will stay at the back of their mind, and they'll come back to buy it sometime later.
+then to go from this site to our product's site, where they can request a demo. Large companies don't buy a licence
+straight from a website, but through sales: a demo, negotiations, a contract, often months later. That's why the main
+conversion we measure on the web is the number of demo requests from people who came from this site, and the final
+conversion is the number of licences bought by those people. It's not enough to look only at the number of visitors
+who went from the educational site to the sales site, because if they don't buy the product, we get nothing out of it,
+and we need to investigate why they don't buy and whether the educational site is sending the wrong type of visitor.
+But we need to take into account that people often won't request a demo right away when they visit; it will stay at
+the back of their mind, and they'll come back sometime later.
 
 This tells us that the primary group of visitors we tailor the landing page to are managers in large companies with
 the power to decide on a purchase, or at least the power to get that question seriously started.
 
 Now we have a clear north star metric for our educational site: the percentage of visitors who end up buying a
-licence for our product.
+licence for our product. Since the purchase comes months later, the percentage of visitors who request a demo gives us
+an earlier signal.
 
 When I create metrics, I like to define expected numbers and thresholds right away, so I know whether what I've built
 behaves as I expected, better, or worse - which also makes a kill decision easier.
