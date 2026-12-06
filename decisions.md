@@ -137,3 +137,15 @@ ChatGPT's research answered our questions. The full research is available [here]
 I asked Claude to write the prompt for Claude Design, using the random string trick from
 https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world. The prompt can be seen
 [here](design/claude-design-prompt.md).
+
+## 9. The interactive element
+
+While I was having lunch, I was thinking about the interactive element on the landing page. I started from the fact
+that my wife, as a consultant at a company, often asks several different people where something is in the database,
+until she manages to put together the info she needs. When I described to her what a data product is, she said it
+would be useful for them. So I thought about what a manager from a company like that would need as proof, to see that
+a data product is the solution they need.
+
+My wife often runs into the problem that something in production is strange or recorded wrongly, maybe as the result
+of some bug, so she tries to figure out how it was recorded, where, why, etc. To find out, she has to ask several
+different people and teams, and it's not rare to hear that she should ask someone else.
