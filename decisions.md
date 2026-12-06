@@ -19,3 +19,23 @@ That means the page is for people who, for some reason, need to find out what a 
 
 Of all of these, because the task is just a landing page, I'm leaving AI agents out of this solution. They probably
 already have built-in knowledge about data products, and if they don't, they can fill that gap very quickly.
+
+## 2. Their problem and their need
+
+Now that I know who the page is for and why they came to it, I need to understand their problem and their need
+better.
+
+Normally I'd do this through a somewhat longer discovery process, ideally including conversations with people, keeping
+to Mom Test questions. But since this is an assignment in an interview process, I'll make some assumptions and go
+ahead as if they had been confirmed through discovery.
+
+So, the basic problem of the people who come to this page is that they don't know what a "data product" is. Maybe
+they heard the term and googled it. Maybe someone sent them the page as a good explanation. Maybe the AI agent they
+work with gave them the page, because it explains the idea easily through its interactivity. And maybe they don't even
+know the term "data product", but they still somehow reached the page while trying to understand a solution to their
+problems.
+
+So their need is to understand what a data product is in a simple and quick way, without having to read expert
+articles or long blog posts with just a few images. What will hold their attention and make them actually learn
+something is the interactivity of the page, for example one or more small games on the page - because games, as an
+interactive medium, engage a person's brain much more than reading alone.
