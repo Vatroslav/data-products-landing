@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What is a data product? A plain-English field guide | Verrow</title>
+<meta name="description" content="A data product is data that the team which creates it owns and serves to other teams as a product: with a named owner, documentation and quality guarantees. A plain-English guide for managers.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='%23f4f1e6' stroke='%231f1720' stroke-width='3'/%3E%3Cpath d='M7 7l18 18M25 7L7 25' stroke='%231f1720' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23c3e57a' stroke='%231f1720' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f4f1e6;
+  --paper-2:#ebe6d5;
+  --ink:#1f1720;
+  --ink-2:#4a3f4b;
+  --ink-3:#6e636f;
+  --line:rgba(31,23,32,.16);
+  --lime:#c3e57a;
+  --lime-deep:#3f6b16;
+  --ember:#e2711c;
+  --ember-deep:#9a4507;
+  --plum:#7a2e78;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --max:1152px;
+  --gutter:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.6 var(--sans);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M-3 -3l6 6M3 -3l-6 6M61 61l6 6M67 61l-6 6M61 -3l6 6M67 -3l-6 6M-3 61l6 6M3 61l-6 6' stroke='%231f1720' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(244,241,230,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.site-head .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+.brand small{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);border-left:1px solid var(--line);padding-left:10px}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a,.nav button{font:500 14px/1 var(--sans);text-decoration:none;padding:9px 10px;border-radius:2px;background:none;border:0;color:var(--ink);cursor:pointer}
+.nav a:hover,.nav button:hover{background:var(--paper-2)}
+.nav .nav-cta{border:1.5px solid var(--ink);margin-left:6px}
+.nav .nav-cta:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:820px){.nav .hide-sm{display:none}.brand small{display:none}}
+
+/* ---------- shared section bits ---------- */
+section{scroll-margin-top:60px;position:relative;padding:clamp(64px,9vw,112px) 0;border-bottom:1px solid var(--line)}
+.label{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);margin:0 0 22px}
+.label b{display:inline-grid;place-items:center;min-width:34px;height:22px;padding:0 6px;border:1.5px solid var(--ink);font-weight:600;color:var(--ink)}
+.label::after{content:"";flex:1;height:1px;background:var(--line)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h3{font-size:22px;line-height:1.2}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);max-width:60ch;margin:20px 0 0}
+p{margin:0 0 1em}
+mark{background:linear-gradient(transparent 12%,var(--lime) 12%,var(--lime) 88%,transparent 88%);color:inherit;padding:0 .12em}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);padding:15px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;border-radius:2px;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--lime-deep)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn.lime:hover{box-shadow:4px 4px 0 var(--paper)}
+.btn .arr{font-family:var(--mono);font-weight:500}
+.textlink{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;background:none;border:0;padding:0;color:var(--ink);font-size:inherit;font-family:inherit;cursor:pointer;text-align:left}
+.textlink:hover{color:var(--plum)}
+.soon{font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1px solid currentColor;padding:3px 5px;margin-left:6px;vertical-align:2px;opacity:.7;text-decoration:none;display:inline-block}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:24px;align-items:center}
+.hero-copy{grid-column:1 / span 5}
+.hero-art{grid-column:6 / span 3}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.025em}
+.hero .def{font-size:clamp(19px,1.9vw,23px);line-height:1.5;margin:28px 0 0;max-width:34ch;font-family:var(--serif)}
+.hero .sub{color:var(--ink-2);margin:18px 0 0;max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media (max-width:900px){.hero-copy,.hero-art{grid-column:1 / -1}.hero-art{max-width:420px}}
+
+/* ---------- symptoms ---------- */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1.5px solid var(--ink)}
+.three article{padding:24px 24px 8px 0}
+.three article+article{padding-left:24px;border-left:1px solid var(--line)}
+.three .n{font:600 13px/1 var(--mono);color:var(--ember-deep);display:block;margin-bottom:14px}
+.three h3{margin-bottom:10px}
+.three p{color:var(--ink-2)}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:1px 5px;border-radius:2px}
+.verdict{margin:36px 0 0;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);line-height:1.4;max-width:40ch}
+@media (max-width:820px){.three{grid-template-columns:1fr}.three article,.three article+article{padding:22px 0 6px;border-left:0}.three article+article{border-top:1px solid var(--line)}}
+
+/* ---------- definition ---------- */
+.big-def{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;margin:0}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.part{background:var(--paper);border:1.5px solid var(--ink);padding:24px;position:relative}
+.part .tag{position:absolute;top:-12px;left:18px;background:var(--lime);border:1.5px solid var(--ink);font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 8px}
+.part h3{margin:8px 0 10px}
+.part p{color:var(--ink-2);margin:0}
+.def-foot{display:grid;grid-template-columns:repeat(8,1fr);gap:24px;margin-top:48px}
+.analogy{grid-column:1 / span 4;border-left:4px solid var(--lime-deep);padding:4px 0 4px 20px}
+.analogy p{margin:0}
+.analogy strong{display:block;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:var(--lime-deep)}
+.under{grid-column:5 / span 4;font-size:15.5px;color:var(--ink-2)}
+.under strong{color:var(--ink)}
+.origin{margin-top:36px;font-size:15px;color:var(--ink-3);max-width:70ch}
+@media (max-width:900px){.parts{grid-template-columns:1fr;gap:28px}.analogy,.under{grid-column:1 / -1}}
+
+/* ---------- game ---------- */
+.game-sec{background:var(--paper-2)}
+.game{margin-top:40px;display:grid;grid-template-columns:repeat(8,1fr);gap:24px;align-items:start}
+.game-left{grid-column:1 / span 4;display:grid;gap:18px}
+.game-right{grid-column:5 / span 4;display:grid;gap:18px}
+@media (max-width:900px){.game{gap:18px}.game-left{display:contents}.game-right{grid-column:1 / -1;order:2}.card{grid-column:1 / -1;order:1}.done-panel{grid-column:1 / -1;order:3}}
+.card{background:var(--paper);border:1.5px dashed var(--ember-deep);padding:20px 22px;transition:border-color .3s ease,box-shadow .3s ease}
+.card.is-product{border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--lime-deep)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-name{font:600 19px/1.2 var(--mono)}
+.status{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 8px;border:1.5px solid var(--ember-deep);color:var(--ember-deep)}
+.is-product .status{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+.card-meta{font-size:14px;color:var(--ink-3);margin:8px 0 14px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows .k{font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.rows .v{color:var(--ember-deep)}
+.rows li.done .v{color:var(--ink)}
+.rows li.done .v::before{content:"";display:inline-block;width:9px;height:9px;background:var(--lime-deep);margin-right:8px;vertical-align:1px}
+.rows li.flash{animation:flash .9s ease}
+@keyframes flash{0%{background:var(--lime)}100%{background:transparent}}
+.ask{background:var(--ink);color:var(--paper);padding:20px 22px;position:relative}
+.ask-who{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime);display:flex;justify-content:space-between;gap:10px}
+.ask-q{font-family:var(--serif);font-size:21px;line-height:1.35;margin:12px 0 0}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:6px;background:rgba(244,241,230,.25)}
+.dots i.on{background:var(--lime)}
+.tiles-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{font:600 15px/1.3 var(--sans);text-align:left;padding:14px 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px;min-height:64px;display:flex;align-items:center;gap:10px;transition:transform .1s ease,background .15s ease}
+.tile .ic{font-family:var(--mono);font-weight:500;width:22px;flex:none;text-align:center;color:var(--plum)}
+.tile:hover:not([aria-disabled="true"]){transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.tile:disabled{opacity:.45;cursor:default}
+.tile[aria-disabled="true"]{background:var(--lime);cursor:default;border-style:solid}
+.tile.shake{animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.feedback{min-height:72px;font-size:15.5px;padding:14px 16px;border-left:4px solid var(--line);background:var(--paper)}
+.feedback.good{border-color:var(--lime-deep)}
+.feedback.bad{border-color:var(--ember)}
+.feedback strong{display:block;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.feedback.good strong{color:var(--lime-deep)}
+.feedback.bad strong{color:var(--ember-deep)}
+.done-panel{border:1.5px solid var(--ink);background:var(--paper);padding:22px}
+.done-panel[hidden]{display:none}
+.done-panel h3{margin-bottom:10px}
+.done-panel .score{font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--lime-deep);margin-bottom:12px;display:block}
+.done-panel .cta-row{margin-top:18px}
+
+/* ---------- before / after ---------- */
+.shift{margin-top:44px;border-top:1.5px solid var(--ink)}
+.shift-row{display:grid;grid-template-columns:2fr 3fr 3fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.shift-head{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding:14px 0}
+.shift-row .q{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.25}
+.shift-row .b{color:var(--ink-2)}
+.shift-row .a{color:var(--ink)}
+.shift-row .a::before{content:"→ ";font-family:var(--mono);color:var(--lime-deep);font-weight:600}
+.tradeoff{margin-top:32px;background:var(--paper-2);padding:20px 22px;border-left:4px solid var(--ember);max-width:760px}
+.tradeoff p{margin:0}
+@media (max-width:760px){.shift-row{grid-template-columns:1fr;gap:6px}.shift-row.shift-head{display:none}.shift-row .b::before{content:"Before: ";font-weight:600;color:var(--ink-3)}.shift-row .a::before{content:"After: "}}
+
+/* ---------- not ---------- */
+.nots{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:44px;border-top:1.5px solid var(--ink)}
+.nots article{padding:24px 28px 14px 0;border-bottom:1px solid var(--line)}
+.nots article:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.nots h3{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+.nots h3 span{font-family:var(--mono);font-size:18px;color:var(--ember-deep)}
+.nots p{color:var(--ink-2)}
+@media (max-width:760px){.nots{grid-template-columns:1fr}.nots article:nth-child(even){padding-left:0;border-left:0}}
+
+/* ---------- mesh principles ---------- */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.pr{border:1.5px solid var(--ink);background:var(--paper);padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;min-height:270px}
+.pr.here{background:var(--lime)}
+.pr .num{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pr.here .num{color:var(--ink)}
+.pr p{color:var(--ink-2);margin:0;font-size:15.5px;flex:1}
+.pr.here p{color:var(--ink)}
+.pr .textlink{font-size:15px}
+.more{margin-top:40px;display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.more h3{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+@media (max-width:1000px){.principles{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.principles{grid-template-columns:1fr}.pr{min-height:0}.more{grid-template-columns:1fr;gap:12px}.more ul{grid-template-columns:1fr}}
+
+/* ---------- start + final ---------- */
+.steps{counter-reset:s;list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.steps li{counter-increment:s;border-top:1.5px solid var(--ink);padding-top:16px}
+.steps li::before{content:"0" counter(s);display:block;font:600 13px/1 var(--mono);color:var(--plum);margin-bottom:12px}
+.steps strong{display:block;font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:6px}
+.steps span{color:var(--ink-2);font-size:15.5px}
+.caveat{margin-top:28px;color:var(--ink-3);font-size:15px;max-width:70ch}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.final{background:var(--ink);color:var(--paper);border-bottom:0}
+.final .label{color:rgba(244,241,230,.7)}
+.final .label b{border-color:var(--paper);color:var(--paper)}
+.final .label::after{background:rgba(244,241,230,.2)}
+.final h2{max-width:20ch}
+.final .lede{color:rgba(244,241,230,.8)}
+.final .btn.ghost{color:var(--paper);border-color:var(--paper)}
+.final .btn.ghost:hover{box-shadow:4px 4px 0 var(--lime)}
+.final .fine{font-size:14px;color:rgba(244,241,230,.6);margin-top:24px;max-width:60ch}
+footer{background:var(--ink);color:rgba(244,241,230,.65);font-size:14px;padding:28px 0 40px;border-top:1px solid rgba(244,241,230,.15)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer button{color:rgba(244,241,230,.85)}
+footer .textlink{color:rgba(244,241,230,.85);font-weight:500}
+
+/* ---------- fake door dialog ---------- */
+.door{border:2px solid var(--ink);padding:0;max-width:440px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:0}
+.door::backdrop{background:rgba(31,23,32,.45)}
+.door-in{padding:26px 26px 22px}
+.door .k{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--plum)}
+.door h2{font-size:28px;margin:10px 0 12px;max-width:none}
+.door p{color:var(--ink-2);font-size:16px}
+.door .cta-row{margin-top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!--
+  Tracking hooks (no tracking script is included):
+  data-track-section="<id>"          on every section; data-track-order gives its position
+  data-track-interaction="<id>"      on the exercise; data-track-state = idle | started | completed
+  data-track-move="<id>"             on every exercise choice
+  data-track-cta="<id>"              on every call to action; data-track-cta-type and data-track-destination describe it
+  data-fake-door                     marks links to pages that don't exist yet
+  The page also dispatches `lp:track` CustomEvents on document for exercise start, each move, completion,
+  and fake-door opens. See README.md.
+-->
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Verrow Field Guide, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#1f1720" stroke-width="3"/><path d="M7 7l18 18M25 7L7 25" stroke="#1f1720" stroke-width="3"/><rect x="11" y="11" width="10" height="10" fill="#c3e57a" stroke="#1f1720" stroke-width="2.5"/></svg>
+      Verrow <small>Field Guide</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#basics" data-track-cta="nav-basics" data-track-cta-type="nav" data-track-destination="#basics">Basics</a>
+      <a class="hide-sm" href="#exercise" data-track-cta="nav-exercise" data-track-cta-type="nav" data-track-destination="#exercise">Try it</a>
+      <a class="hide-sm" href="#data-mesh" data-track-cta="nav-data-mesh" data-track-cta-type="nav" data-track-destination="#data-mesh">Data mesh</a>
+      <a href="/guides/" data-fake-door data-door-title="All guides" data-track-cta="nav-all-guides" data-track-cta-type="nav" data-track-destination="/guides/">All guides</a>
+      <a class="nav-cta" href="https://verrow.example/demo" data-fake-door data-door-kind="demo" data-track-cta="nav-request-demo" data-track-cta-type="demo" data-track-destination="product-site/demo">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 00 HERO -->
+<section class="hero" id="top" data-track-section="hero" data-track-order="0">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label"><b>00</b> A field guide for people who run teams</p>
+      <h1>What is a data&nbsp;product?</h1>
+      <p class="def">Data that a team <mark>owns</mark> and serves to other teams the way a good supplier serves customers: with a named owner, clear documentation and guarantees you can rely on.</p>
+      <p class="sub">This guide starts from zero. No background in data engineering needed. Read the basics, then try a two-minute exercise that shows the idea in practice.</p>
+      <div class="cta-row">
+        <a class="btn" href="#exercise" data-track-cta="hero-try-exercise" data-track-cta-type="primary" data-track-destination="#exercise">Try the 2-minute exercise <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#basics" data-track-cta="hero-read-basics" data-track-cta-type="secondary" data-track-destination="#basics">Start with the basics</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 400">
+        <defs>
+          <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f1720"/></marker>
+        </defs>
+        <g stroke="#1f1720" stroke-width="1.5" fill="none" stroke-dasharray="4 4" opacity=".55">
+          <path d="M96 92 L174 186" marker-end="url(#ah)"/>
+          <path d="M264 92 L188 186" marker-end="url(#ah)"/>
+          <path d="M174 238 L96 310" marker-end="url(#ah)"/>
+          <path d="M188 238 L264 310" marker-end="url(#ah)"/>
+          <path d="M120 66 L236 66" marker-end="url(#ah)"/>
+        </g>
+        <!-- producers -->
+        <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12">
+          <rect x="16" y="40" width="112" height="56" fill="#f4f1e6" stroke="#1f1720" stroke-width="1.5"/>
+          <text x="28" y="62" font-weight="600" fill="#1f1720">orders</text>
+          <text x="28" y="82" fill="#6e636f">owner: orders</text>
+          <rect x="232" y="40" width="112" height="56" fill="#f4f1e6" stroke="#1f1720" stroke-width="1.5"/>
+          <text x="244" y="62" font-weight="600" fill="#1f1720">customers</text>
+          <text x="244" y="82" fill="#6e636f">owner: crm</text>
+          <!-- center product -->
+          <rect x="112" y="184" width="138" height="58" fill="#c3e57a" stroke="#1f1720" stroke-width="2"/>
+          <text x="124" y="207" font-weight="600" fill="#1f1720">customer_orders</text>
+          <text x="124" y="227" fill="#1f1720">owner: sales ops</text>
+          <!-- consumers -->
+          <rect x="16" y="304" width="112" height="56" fill="#f4f1e6" stroke="#1f1720" stroke-width="1.5"/>
+          <text x="28" y="326" font-weight="600" fill="#1f1720">finance</text>
+          <text x="28" y="346" fill="#6e636f">uses it</text>
+          <rect x="232" y="304" width="112" height="56" fill="#f4f1e6" stroke="#1f1720" stroke-width="1.5"/>
+          <text x="244" y="326" font-weight="600" fill="#1f1720">marketing</text>
+          <text x="244" y="346" fill="#6e636f">uses it</text>
+        </g>
+        <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#1f1720">
+          <rect x="112" y="250" width="44" height="18" fill="#1f1720"/><text x="119" y="263" fill="#c3e57a">OWNER</text>
+          <rect x="160" y="250" width="38" height="18" fill="#1f1720"/><text x="167" y="263" fill="#c3e57a">DOCS</text>
+          <rect x="202" y="250" width="48" height="18" fill="#1f1720"/><text x="209" y="263" fill="#c3e57a">CHECKS</text>
+        </g>
+        <g stroke="#1f1720" stroke-width="1.2" opacity=".35">
+          <path d="M8 8l8 8M16 8l-8 8M344 384l8 8M352 384l-8 8M344 8l8 8M352 8l-8 8M8 384l8 8M16 384l-8 8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 01 SYMPTOMS -->
+<section id="basics" data-track-section="symptoms" data-track-order="1">
+  <div class="wrap">
+    <p class="label"><b>01</b> Start here</p>
+    <h2>Three problems you may already have</h2>
+    <p class="lede">Data products are an answer to a specific set of problems. If none of these sound familiar, you may not need them yet.</p>
+    <div class="three">
+      <article>
+        <span class="n">01 / Conflicting numbers</span>
+        <h3>Two reports, two answers</h3>
+        <p>Finance and Sales both report last month's revenue. The figures don't match, and the meeting turns into an argument about whose spreadsheet is right.</p>
+      </article>
+      <article>
+        <span class="n">02 / No one to ask</span>
+        <h3>Nobody owns the table</h3>
+        <p>A table called <code>orders_final_v2</code> feeds a dozen reports. When it breaks, people message whoever touched it last and hope they remember.</p>
+      </article>
+      <article>
+        <span class="n">03 / One long queue</span>
+        <h3>Every request waits on one team</h3>
+        <p>A central data team sits between the people who create data and the people who need it. They know the pipelines, but not always what the data means. The queue keeps growing.</p>
+      </article>
+    </div>
+    <p class="verdict">These are ownership problems before they are tooling problems. A data product is a way of giving each important dataset an owner, and making that owner answer to the people who use it.</p>
+  </div>
+</section>
+
+<!-- 02 DEFINITION -->
+<section id="definition" data-track-section="definition" data-track-order="2">
+  <div class="wrap">
+    <p class="label"><b>02</b> The definition</p>
+    <p class="big-def">A data product is data that the team which creates it <mark>owns</mark>, and serves to other teams <mark>as a product</mark>.</p>
+    <p class="lede">"As a product" means other teams are treated as customers. Three things make the difference between data that exists and data people can rely on.</p>
+    <div class="parts">
+      <article class="part">
+        <span class="tag">Owner</span>
+        <h3>Someone answers for it</h3>
+        <p>A named team, and a named person in it, responsible for the data. Usually the team closest to where the data is created: the people who run the order system own order data, because they understand it best.</p>
+      </article>
+      <article class="part">
+        <span class="tag">Documentation</span>
+        <h3>Anyone can understand it</h3>
+        <p>What each field means, where the data comes from, how to get access and what changed recently. Written so another team can use the data without booking a meeting.</p>
+      </article>
+      <article class="part">
+        <span class="tag">Guarantees</span>
+        <h3>Others can plan around it</h3>
+        <p>Published promises about freshness, completeness and accuracy, checked automatically, so users know when the data is ready and whether it meets them. Data mesh calls these service level objectives.</p>
+      </article>
+    </div>
+    <div class="def-foot">
+      <div class="analogy">
+        <strong>An everyday comparison</strong>
+        <p>Think of an internal supplier. When one team ships parts to another, you expect a contact person, a spec sheet and a delivery time. A data product applies the same expectations to data.</p>
+      </div>
+      <div class="under">
+        <p><strong>Under the hood.</strong> A data product is more than a table. It includes the data, the code that produces and serves it, its metadata (documentation, quality checks, access rules) and the infrastructure it runs on. The owning team is responsible for all of it.</p>
+        <button type="button" class="textlink" data-fake-door data-door-title="Anatomy of a data product" data-track-cta="definition-anatomy" data-track-cta-type="deep-page" data-track-destination="/guides/anatomy-of-a-data-product">Anatomy of a data product<span class="soon">Soon</span></button>
+      </div>
+    </div>
+    <p class="origin">A note on the term: "data product" is used loosely across the industry. On this site we use it the way data mesh does, the approach Zhamak Dehghani first described in 2019 while at Thoughtworks and later set out in her book <cite>Data Mesh</cite>.</p>
+  </div>
+</section>
+
+<!-- 03 EXERCISE -->
+<section class="game-sec" id="exercise" data-track-section="exercise" data-track-order="3">
+  <div class="wrap">
+    <p class="label"><b>03</b> Try it · about 2 minutes</p>
+    <h2>Turn a table into a data product</h2>
+    <p class="lede">Three colleagues want to use the same table. Each has one question. For each, pick the change that answers it.</p>
+
+    <div class="game" data-track-interaction="table-to-product" data-track-state="idle" id="game">
+      <div class="game-left">
+        <div class="card" id="g-card">
+          <div class="card-top">
+            <span class="card-name" id="g-name">orders_final_v2</span>
+            <span class="status" id="g-status">Just a table</span>
+          </div>
+          <p class="card-meta" id="g-meta">4.2 million rows in the warehouse. Twelve reports read from it. Several teams copy it into their own spreadsheets.</p>
+          <ul class="rows">
+            <li id="row-owner"><span class="k">Owner</span><span class="v">Unknown</span></li>
+            <li id="row-docs"><span class="k">Docs</span><span class="v">None</span></li>
+            <li id="row-guarantee"><span class="k">Guarantees</span><span class="v">None</span></li>
+          </ul>
+        </div>
+        <div class="done-panel" id="g-done" hidden>
+          <span class="score" id="g-score"></span>
+          <h3>That's the core of a data product.</h3>
+          <p>An owner, documentation and guarantees are the minimum. Dehghani's full list describes eight qualities a usable data product needs, including being easy to find, secure and able to be combined with other data products.</p>
+          <div class="cta-row">
+            <button type="button" class="btn" data-fake-door data-door-title="The eight qualities of a usable data product" data-track-cta="exercise-eight-qualities" data-track-cta-type="deep-page" data-track-destination="/guides/eight-qualities">Read: the 8 qualities <span class="arr" aria-hidden="true">→</span></button>
+            <button type="button" class="btn ghost" id="g-reset" data-track-cta="exercise-replay" data-track-cta-type="replay" data-track-destination="#exercise">Play again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-right">
+        <div class="ask" id="g-ask" aria-live="polite">
+          <div class="ask-who"><span id="g-who">Finance analyst</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+          <p class="ask-q" id="g-q"></p>
+        </div>
+        <p class="tiles-h" id="tiles-h">Pick one change</p>
+        <div class="tiles" role="group" aria-labelledby="tiles-h">
+          <button type="button" class="tile" data-move="owner" data-track-move="owner"><span class="ic" aria-hidden="true">@</span>Name an owner</button>
+          <button type="button" class="tile" data-move="lake" data-track-move="lake"><span class="ic" aria-hidden="true">⇢</span>Copy it to the central data lake</button>
+          <button type="button" class="tile" data-move="docs" data-track-move="docs"><span class="ic" aria-hidden="true">¶</span>Write documentation</button>
+          <button type="button" class="tile" data-move="dashboard" data-track-move="dashboard"><span class="ic" aria-hidden="true">▤</span>Build a dashboard on top</button>
+          <button type="button" class="tile" data-move="guarantee" data-track-move="guarantee"><span class="ic" aria-hidden="true">✓</span>Publish quality guarantees</button>
+          <button type="button" class="tile" data-move="columns" data-track-move="columns"><span class="ic" aria-hidden="true">+</span>Add more columns</button>
+        </div>
+        <div class="feedback" id="g-fb" aria-live="polite"><strong>How it works</strong>Read the question, then pick a change. Wrong picks are fine: each one explains why it doesn't help.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WHAT CHANGES -->
+<section id="what-changes" data-track-section="what-changes" data-track-order="4">
+  <div class="wrap">
+    <p class="label"><b>04</b> What changes</p>
+    <h2>Who does what, before and after</h2>
+    <p class="lede">Moving to data products mostly changes responsibilities. Here is the shift in four questions.</p>
+    <div class="shift" role="table" aria-label="Responsibilities before and after data products">
+      <div class="shift-row shift-head" role="row"><span role="columnheader">Question</span><span role="columnheader">Typical today</span><span role="columnheader">With data products</span></div>
+      <div class="shift-row" role="row"><span class="q" role="cell">Who owns the data?</span><span class="b" role="cell">The central data team, by default, once it lands in the warehouse.</span><span class="a" role="cell">The team that creates it. Order data belongs to the team that runs orders.</span></div>
+      <div class="shift-row" role="row"><span class="q" role="cell">Who explains what it means?</span><span class="b" role="cell">Whoever has been at the company longest.</span><span class="a" role="cell">The documentation, written and kept current by the owners.</span></div>
+      <div class="shift-row" role="row"><span class="q" role="cell">How do you know it's right?</span><span class="b" role="cell">You find out when a report looks wrong.</span><span class="a" role="cell">Quality checks run continuously and the results are visible to everyone who uses the data.</span></div>
+      <div class="shift-row" role="row"><span class="q" role="cell">What does the central team do?</span><span class="b" role="cell">Builds and fixes every pipeline for everyone.</span><span class="a" role="cell">Runs a shared platform that makes data products easier to build, and helps agree common rules.</span></div>
+    </div>
+    <div class="tradeoff"><p><strong>The trade-off.</strong> Domain teams take on work they didn't do before. Without time, skills and a good platform, ownership stays on paper and quality doesn't improve. Plan for that cost up front.</p></div>
+  </div>
+</section>
+
+<!-- 05 WHAT IT IS NOT -->
+<section id="not" data-track-section="misconceptions" data-track-order="5">
+  <div class="wrap">
+    <p class="label"><b>05</b> Common mix-ups</p>
+    <h2>What a data product is not</h2>
+    <div class="nots">
+      <article>
+        <h3><span aria-hidden="true">×</span>Any dataset with a new name</h3>
+        <p>Calling a table a "product" changes nothing if nobody owns it, documents it or stands behind its quality.</p>
+      </article>
+      <article>
+        <h3><span aria-hidden="true">×</span>A dashboard</h3>
+        <p>Dashboards and reports are usually built on top of data products. A dashboard shows conclusions; a data product gives other teams data they can build their own work on.</p>
+      </article>
+      <article>
+        <h3><span aria-hidden="true">×</span>An app that uses data</h3>
+        <p>A recommendation engine runs on data, but its users are your customers. In data mesh, a data product's users are other teams, and what they get is the data itself.</p>
+      </article>
+      <article>
+        <h3><span aria-hidden="true">×</span>Something you can simply buy</h3>
+        <p>Software can make data products cheaper to build, find and monitor. That's what we sell. But ownership has to come from inside your organization; no tool can supply it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DATA MESH -->
+<section id="data-mesh" data-track-section="data-mesh" data-track-order="6">
+  <div class="wrap">
+    <p class="label"><b>06</b> Going deeper</p>
+    <h2>Where data products fit: the four principles of data mesh</h2>
+    <p class="lede">Data mesh rests on four principles that work together. Data as a product is one of them. Each has its own guide.</p>
+    <div class="principles">
+      <article class="pr">
+        <span class="num">Principle 1</span>
+        <h3>Domain ownership</h3>
+        <p>Data is owned by the business areas that create it and understand it, not handed to a central team.</p>
+        <button type="button" class="textlink" data-fake-door data-door-title="Domain ownership" data-track-cta="mesh-domain-ownership" data-track-cta-type="deep-page" data-track-destination="/guides/domain-ownership">Read the guide<span class="soon">Soon</span></button>
+      </article>
+      <article class="pr here">
+        <span class="num">Principle 2 · this page</span>
+        <h3>Data as a product</h3>
+        <p>Owned data is served to others with care: documented, easy to find, with quality others can rely on.</p>
+        <button type="button" class="textlink" data-fake-door data-door-title="The eight qualities of a usable data product" data-track-cta="mesh-data-as-product" data-track-cta-type="deep-page" data-track-destination="/guides/eight-qualities">The 8 qualities<span class="soon">Soon</span></button>
+      </article>
+      <article class="pr">
+        <span class="num">Principle 3</span>
+        <h3>Self-serve data platform</h3>
+        <p>A shared platform that lets each team build and run data products without assembling the infrastructure themselves.</p>
+        <button type="button" class="textlink" data-fake-door data-door-title="The self-serve data platform" data-track-cta="mesh-self-serve-platform" data-track-cta-type="deep-page" data-track-destination="/guides/self-serve-platform">Read the guide<span class="soon">Soon</span></button>
+      </article>
+      <article class="pr">
+        <span class="num">Principle 4</span>
+        <h3>Federated computational governance</h3>
+        <p>Rules such as security, privacy and shared definitions are agreed jointly by the teams and enforced automatically by the platform.</p>
+        <button type="button" class="textlink" data-fake-door data-door-title="Federated computational governance" data-track-cta="mesh-governance" data-track-cta-type="deep-page" data-track-destination="/guides/federated-governance">Read the guide<span class="soon">Soon</span></button>
+      </article>
+    </div>
+    <div class="more">
+      <h3>Also in this guide</h3>
+      <ul>
+        <li><button type="button" class="textlink" data-fake-door data-door-title="Choosing your first data product" data-track-cta="more-first-product" data-track-cta-type="deep-page" data-track-destination="/guides/first-data-product">Choosing your first data product<span class="soon">Soon</span></button></li>
+        <li><button type="button" class="textlink" data-fake-door data-door-title="Who should own a data product?" data-track-cta="more-owner-role" data-track-cta-type="deep-page" data-track-destination="/guides/data-product-owner">Who should own a data product?<span class="soon">Soon</span></button></li>
+        <li><button type="button" class="textlink" data-fake-door data-door-title="Writing quality guarantees people can use" data-track-cta="more-guarantees" data-track-cta-type="deep-page" data-track-destination="/guides/quality-guarantees">Writing quality guarantees people can use<span class="soon">Soon</span></button></li>
+        <li><button type="button" class="textlink" data-fake-door data-door-title="Glossary" data-track-cta="more-glossary" data-track-cta-type="deep-page" data-track-destination="/guides/glossary">Glossary of terms<span class="soon">Soon</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FIRST STEPS -->
+<section id="first-steps" data-track-section="first-steps" data-track-order="7">
+  <div class="wrap">
+    <p class="label"><b>07</b> Where to start</p>
+    <h2>You don't have to reorganize the company to begin</h2>
+    <p class="lede">Many companies start with a single dataset that several teams depend on and regularly argue about.</p>
+    <ol class="steps">
+      <li><strong>Pick one dataset</strong><span>One that several teams use and that causes the most disagreement.</span></li>
+      <li><strong>Name the owner</strong><span>The team that creates the data, and one person in it who answers for it.</span></li>
+      <li><strong>Write it down</strong><span>What it contains, what each field means, and how to get access.</span></li>
+      <li><strong>Make one promise</strong><span>For example, "complete by 06:00 every day", checked automatically and visible to users.</span></li>
+    </ol>
+    <p class="caveat">This is a first step, not a full data mesh. Scaling to many data products also needs the shared platform and common rules described above.</p>
+  </div>
+</section>
+
+<!-- 08 FINAL CTA -->
+<section class="final" id="demo" data-track-section="final-cta" data-track-order="8">
+  <div class="wrap">
+    <p class="label"><b>08</b> From Verrow</p>
+    <h2>See how teams build and run data products with Verrow</h2>
+    <p class="lede">Verrow makes software for publishing, documenting and monitoring data products, and helps companies set up the ownership around them. A demo takes 30 minutes and uses your own examples.</p>
+    <div class="cta-row">
+      <a class="btn lime" href="https://verrow.example/demo" data-fake-door data-door-kind="demo" data-track-cta="final-request-demo" data-track-cta-type="demo" data-track-destination="product-site/demo">Request a demo on verrow.com <span class="arr" aria-hidden="true">↗</span></a>
+      <button type="button" class="btn ghost" data-fake-door data-door-title="The eight qualities of a usable data product" data-track-cta="final-keep-learning" data-track-cta-type="deep-page" data-track-destination="/guides/eight-qualities">Not yet? Keep learning</button>
+    </div>
+    <p class="fine">This guide is free to read and doesn't ask for your email.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Verrow Field Guide · An educational site by Verrow</span>
+    <span><button type="button" class="textlink" data-fake-door data-door-title="All guides" data-track-cta="footer-all-guides" data-track-cta-type="nav" data-track-destination="/guides/">All guides</button> · <button type="button" class="textlink" data-fake-door data-door-kind="product" data-track-cta="footer-product-site" data-track-cta-type="product-site" data-track-destination="product-site/">verrow.com</button></span>
+  </div>
+</footer>
+
+<dialog class="door" id="door" aria-labelledby="door-title">
+  <div class="door-in">
+    <span class="k" id="door-k">Coming soon</span>
+    <h2 id="door-title">This page</h2>
+    <p id="door-text">We're still writing this guide. Until it's ready, the page you're on covers the basics.</p>
+    <div class="cta-row">
+      <button type="button" class="btn" id="door-close">Back to the guide</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  function track(type, detail){
+    var d = Object.assign({type:type, t:Date.now()}, detail || {});
+    try{ document.dispatchEvent(new CustomEvent("lp:track",{detail:d})); }catch(e){}
+  }
+
+  /* ---------- fake doors ---------- */
+  var door = document.getElementById("door");
+  var dK = document.getElementById("door-k"), dT = document.getElementById("door-title"), dP = document.getElementById("door-text");
+  var lastFocus = null;
+  function openDoor(el){
+    var kind = el.getAttribute("data-door-kind");
+    if(kind === "demo"){
+      dK.textContent = "Coming soon"; dT.textContent = "Demo requests open soon";
+      dP.textContent = "Verrow's product site isn't live yet. When it is, this button takes you straight to the demo request form.";
+    } else if(kind === "product"){
+      dK.textContent = "Coming soon"; dT.textContent = "verrow.com";
+      dP.textContent = "Verrow's product site isn't live yet. Until then, this guide is the place to start.";
+    } else {
+      dK.textContent = "Coming soon"; dT.textContent = el.getAttribute("data-door-title") || "This page";
+      dP.textContent = "We're still writing this guide. Until it's ready, the page you're on covers the basics.";
+    }
+    lastFocus = el;
+    if(typeof door.showModal === "function"){ door.showModal(); } else { door.setAttribute("open",""); }
+    track("fake_door_open",{cta:el.getAttribute("data-track-cta"), destination:el.getAttribute("data-track-destination")});
+  }
+  function closeDoor(){ if(door.open){ if(door.close) door.close(); else door.removeAttribute("open"); } }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-fake-door]");
+    if(el){ e.preventDefault(); openDoor(el); }
+  });
+  document.getElementById("door-close").addEventListener("click", closeDoor);
+  door.addEventListener("click", function(e){ if(e.target === door) closeDoor(); });
+  door.addEventListener("close", function(){ if(lastFocus) lastFocus.focus(); });
+
+  /* ---------- exercise ---------- */
+  var game = document.getElementById("game");
+  var Q = [
+    {id:"owner", who:"Finance analyst", q:"“The order totals changed overnight and my month-end report is now wrong. Who do I talk to?”",
+     row:"row-owner", value:"Orders team · Ana is the product owner",
+     ok:"The orders team now answers for this data, with one person accountable. Problems have a clear place to go."},
+    {id:"docs", who:"Marketing lead", q:"“What counts as an order here? Are cancelled and returned orders included?”",
+     row:"row-docs", value:"Field definitions, source, access, change log",
+     ok:"Definitions are written down once, by the people who know. Every team reads the same answer without a meeting."},
+    {id:"guarantee", who:"Operations planner", q:"“I want to build tomorrow's stock plan on this at 7:00. Will yesterday's orders be complete by then?”",
+     row:"row-guarantee", value:"Complete by 06:00 daily · checked automatically",
+     ok:"A published promise, checked every day. The planner can build on it and will see when it isn't met."}
+  ];
+  var WRONG = {
+    lake:"Copying it to a central lake gives you another table nobody answers for, and one more place for numbers to disagree.",
+    dashboard:"A dashboard shows the numbers, but it can't explain them or promise they're ready. The question is about the data underneath.",
+    columns:"More columns means more to explain. Nothing about this question is solved by extra data.",
+    "owner@docs":"An owner could answer this once, in a meeting. Written definitions answer it for every team, every time.",
+    "owner@guarantee":"An owner helps when something breaks. To plan around the data, the planner needs a promise made in advance.",
+    "docs@owner":"Documentation helps, but this colleague needs a person who answers for the data when it's wrong.",
+    "docs@guarantee":"Close. Documentation says what the data means; this question is about when it's ready and how complete it is.",
+    "guarantee@owner":"Guarantees need someone to keep them. First, someone has to answer for the data.",
+    "guarantee@docs":"A freshness promise won't say what counts as an order. That's a question about meaning."
+  };
+  var tiles = Array.prototype.slice.call(game.querySelectorAll(".tile"));
+  var who = document.getElementById("g-who"), qEl = document.getElementById("g-q"), fb = document.getElementById("g-fb");
+  var dots = game.querySelectorAll(".dots i");
+  var card = document.getElementById("g-card"), nameEl = document.getElementById("g-name"), statusEl = document.getElementById("g-status"), metaEl = document.getElementById("g-meta");
+  var done = document.getElementById("g-done"), score = document.getElementById("g-score");
+  var step, moves, wrong, started, t0;
+  var ROW_DEFAULT = {"row-owner":"Unknown","row-docs":"None","row-guarantee":"None"};
+
+  function render(){
+    var cur = Q[step];
+    if(cur){ who.textContent = cur.who + " asks"; qEl.textContent = cur.q; }
+    for(var i=0;i<dots.length;i++){ dots[i].classList.toggle("on", i <= step); }
+  }
+  function reset(){
+    step = 0; moves = 0; wrong = 0; started = false;
+    game.setAttribute("data-track-state","idle");
+    tiles.forEach(function(t){ t.removeAttribute("aria-disabled"); t.disabled = false; });
+    Object.keys(ROW_DEFAULT).forEach(function(id){ var li = document.getElementById(id); li.classList.remove("done"); li.querySelector(".v").textContent = ROW_DEFAULT[id]; });
+    card.classList.remove("is-product"); nameEl.textContent = "orders_final_v2"; statusEl.textContent = "Just a table";
+    metaEl.textContent = "4.2 million rows in the warehouse. Twelve reports read from it. Several teams copy it into their own spreadsheets.";
+    done.hidden = true;
+    fb.className = "feedback"; fb.innerHTML = "<strong>How it works</strong>Read the question, then pick a change. Wrong picks are fine: each one explains why it doesn't help.";
+    render();
+  }
+  function say(kind, title, text){
+    fb.className = "feedback " + kind; fb.textContent = "";
+    var s = document.createElement("strong"); s.textContent = title; fb.appendChild(s); fb.appendChild(document.createTextNode(text));
+  }
+  function choose(btn){
+    if(btn.getAttribute("aria-disabled") === "true" || step >= Q.length) return;
+    var m = btn.getAttribute("data-move"), cur = Q[step];
+    if(!started){ started = true; t0 = Date.now(); game.setAttribute("data-track-state","started"); track("interaction_start",{interaction:"table-to-product"}); }
+    moves++;
+    var correct = (m === cur.id);
+    track("interaction_move",{interaction:"table-to-product", question:cur.id, move:m, correct:correct, moveNumber:moves});
+    if(correct){
+      btn.setAttribute("aria-disabled","true");
+      var li = document.getElementById(cur.row); li.classList.add("done","flash"); li.querySelector(".v").textContent = cur.value;
+      setTimeout(function(){ li.classList.remove("flash"); }, 900);
+      say("good","Right", cur.ok);
+      step++;
+      if(step >= Q.length){ finish(); } else { render(); }
+    } else {
+      wrong++;
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+      say("bad","Not quite", WRONG[m + "@" + cur.id] || WRONG[m] || "That doesn't answer this question.");
+    }
+  }
+  function finish(){
+    game.setAttribute("data-track-state","completed");
+    card.classList.add("is-product"); nameEl.textContent = "orders"; statusEl.textContent = "Data product";
+    metaEl.textContent = "Same data as before. Now owned, documented and checked, so other teams can build on it.";
+    who.textContent = "All three questions answered"; qEl.textContent = "The table didn't change. What changed is that people can now rely on it.";
+    score.textContent = moves + " moves · " + (wrong === 0 ? "no wrong picks" : wrong + (wrong === 1 ? " wrong pick" : " wrong picks"));
+    done.hidden = false;
+    tiles.forEach(function(t){ if(t.getAttribute("aria-disabled") !== "true") t.disabled = true; });
+    track("interaction_complete",{interaction:"table-to-product", moves:moves, wrong:wrong, ms:Date.now()-t0});
+  }
+  tiles.forEach(function(t){ t.addEventListener("click", function(){ choose(t); }); });
+  document.getElementById("g-reset").addEventListener("click", function(){ reset(); track("interaction_reset",{interaction:"table-to-product"}); fb.scrollIntoView({block:"nearest"}); });
+  reset();
+})();
+</script>
+</body>
+</html>
