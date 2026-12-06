@@ -63,3 +63,17 @@ because that's how they learn best.
 
 To design tasks like these, it would be good to talk to someone who designs educational tasks for a living, but for
 this landing page test we'll skip that.
+
+## 5. What the landing page itself has to do
+
+Also, since we're only building a landing page and not the whole site, maybe there won't even be tasks on the landing
+page. Their right place is in individual sections within the site, which usually wouldn't be on a landing page as
+such.
+
+That means the job of the landing page, like that of almost every other landing page, is to get the visitor to open
+some of the other pages within the site. So the landing page has to interest them enough that they want to spend more
+time with us.
+
+That immediately gives us metrics for ourselves - from the classic ones, like how many people scroll further down the
+page, how many of them linger on which parts of the page, and which buttons they click to go to other pages within the
+site; to more advanced ones that can help us identify a person's knowledge before and after they go through our site.
