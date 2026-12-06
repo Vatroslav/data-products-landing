@@ -131,3 +131,9 @@ ChatGPT did the research really fast. First I'm giving it to Claude to check whe
 ChatGPT missed the point.
 
 ChatGPT's research answered our questions. The full research is available [here](research/benchmarks-report.md).
+
+## 8. Design
+
+I asked Claude to write the prompt for Claude Design, using the random string trick from
+https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world. The prompt can be seen
+[here](design/claude-design-prompt.md).
