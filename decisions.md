@@ -77,3 +77,36 @@ time with us.
 That immediately gives us metrics for ourselves - from the classic ones, like how many people scroll further down the
 page, how many of them linger on which parts of the page, and which buttons they click to go to other pages within the
 site; to more advanced ones that can help us identify a person's knowledge before and after they go through our site.
+
+## 6. Who we are, and what we want from this
+
+All of this leads to a question I maybe should have asked at the start - who are we, and what do we want to get from
+this landing page and the whole site (apart from a job at Soda 😁)?
+
+If we're an educational institution, our goal is for people to enrol in our educational programme, which will teach
+them what our page made them realise they don't know.
+
+If we're a product company that sells its services for data products, our goal is to educate people that they need a
+data product even when they don't know it - and there are many such companies. For this assignment, I'll assume this
+is where we fit.
+
+So our goal is for the visitor to learn that the data product approach is something they need in their company, and
+then to go from this site to our product's site, where they can continue to a purchase. The main conversion we then
+measure is the number of licences bought by people who came from this site. It's not enough to look only at the
+number of visitors who went from the educational site to the sales site, because if they don't buy the product, we get
+nothing out of it, and we need to investigate why they don't buy and whether the educational site is sending the wrong
+type of visitor. But we need to take into account that people often won't buy a licence right away when they visit;
+it will stay at the back of their mind, and they'll come back to buy it sometime later.
+
+This tells us that the primary group of visitors we tailor the landing page to are managers in large companies with
+the power to decide on a purchase, or at least the power to get that question seriously started.
+
+Now we have a clear north star metric for our educational site: the percentage of visitors who end up buying a
+licence for our product.
+
+When I create metrics, I like to define expected numbers and thresholds right away, so I know whether what I've built
+behaves as I expected, better, or worse - which also makes a kill decision easier.
+
+To set the numbers here, I'd research industry standards and set thresholds accordingly. Actually, I'd probably lower
+them a bit, because these are 2 separate sites - one only educates, the other sells - while most of the industry has
+both within one site, so the industry standard numbers will reflect that.
