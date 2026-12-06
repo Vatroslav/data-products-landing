@@ -149,3 +149,8 @@ a data product is the solution they need.
 My wife often runs into the problem that something in production is strange or recorded wrongly, maybe as the result
 of some bug, so she tries to figure out how it was recorded, where, why, etc. To find out, she has to ask several
 different people and teams, and it's not rare to hear that she should ask someone else.
+
+To illustrate this, I remembered it could be interesting to try something similar to nestworks, a game I was
+developing earlier, modelled on video games with a similar theme. During lunch I didn't come up with a detailed idea,
+but I knew the user mustn't spend too much time on the game. The interactive element should only serve to illustrate
+how a data product changes their current situation.
