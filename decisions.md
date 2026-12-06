@@ -169,3 +169,11 @@ constraint that we're not making a real game.
 
 I asked Claude Code to write a new prompt for Claude Design, with a more detailed description of what I want. The
 prompt can be seen [here](design/claude-design-prompt-2.md).
+
+## 11. The second design
+
+I was much more satisfied with the second solution, and I also checked it with my wife, directly in Claude Design. She
+confirmed that something like that would come in really handy for her. Now it's time to polish that design. For that,
+I decided to hand it over to Claude Code, because it's easier for me to explain to it what I need, and I can trust it
+to put it together using all the tools it has available. The initial version of the second solution can be seen
+[here](https://vatroslav.github.io/data-products-landing/design/second-attempt/).
