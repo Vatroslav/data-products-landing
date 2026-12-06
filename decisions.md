@@ -116,3 +116,6 @@ behaves as I expected, better, or worse - which also makes a kill decision easie
 To set the numbers here, I'd research industry standards and set thresholds accordingly. Actually, I'd probably lower
 them a bit, because these are 2 separate sites - one only educates, the other sells - while most of the industry has
 both within one site, so the industry standard numbers will reflect that.
+
+Researching industry standard metrics is faster today than ever. I'll put ChatGPT to work researching them, and define
+the prompt together with Claude.
