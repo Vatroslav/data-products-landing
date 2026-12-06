@@ -50,3 +50,16 @@ more complex topics.
 I need to keep in mind that this is a landing page and that I only have 4 hours, not that I'm creating an actual
 finished product. That's why some parts can be built as a fake door, but the landing page still needs to be
 interesting enough for anyone to click anything on it.
+
+## 4. How we know the page works
+
+How do we know the whole (fictional) site has achieved what it set out to do? The visitor correctly solves the tasks on
+the site.
+
+That gives clear metrics: the number of people who start a task, the moves they make, task completion, a score per
+task, the number of wrong moves, etc. From that we can analyse which wrong moves are the most common, and then improve
+the site to help people with that part or draw their attention to it - or deliberately let them make the mistake,
+because that's how they learn best.
+
+To design tasks like these, it would be good to talk to someone who designs educational tasks for a living, but for
+this landing page test we'll skip that.
