@@ -154,3 +154,14 @@ To illustrate this, I remembered it could be interesting to try something simila
 developing earlier, modelled on video games with a similar theme. During lunch I didn't come up with a detailed idea,
 but I knew the user mustn't spend too much time on the game. The interactive element should only serve to illustrate
 how a data product changes their current situation.
+
+## 10. The first design
+
+After lunch, when I reviewed what Claude Design had made, I saw that the result was visually nice, but I wasn't
+satisfied enough with it. The interactive element felt like it had been squeezed in afterwards, just so there would be
+one, and there was too much text before it. I expect a manager would just scroll past that text and wouldn't bother to
+understand what a data product is. The first solution can be seen
+[here](https://vatroslav.github.io/data-products-landing/design/first-attempt/).
+
+That's why I decided to go with a new prompt, in which I'll describe the game idea in more detail, but also the
+constraint that we're not making a real game.
