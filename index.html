@@ -1015,7 +1015,7 @@ function cueClearOfHeading(h){
   return true;
 }
 function placeCue(){
-  if (!wide.matches){ tapCue.textContent = 'Tap a team'; hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
+  if (!wide.matches){ tapCue.textContent = 'Tap a team to ask'; hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
   tapCue.textContent = CUE;
   var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect();
   var sx = q.right - h.left + 8, sy = q.top - h.top + q.height * 0.74;
