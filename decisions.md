@@ -119,3 +119,13 @@ both within one site, so the industry standard numbers will reflect that.
 
 Researching industry standard metrics is faster today than ever. I'll put ChatGPT to work researching them, and define
 the prompt together with Claude. The prompt Claude created can be seen [here](research/benchmarks-prompt.md).
+
+## 7. Time check
+
+Up to this point, about an hour has gone into thinking, without a single line of code written, and I don't think
+that's wasted time. I think it was Einstein who said that if he had an hour to solve a problem, he'd spend 80% of the
+time thinking about it and only 20% solving it. I won't split the time for this assignment quite like that, because
+what I actually build matters too, so I'll move on to building soon - first the design, through Claude Design.
+
+ChatGPT did the research really fast. First I'm giving it to Claude to check whether it's what we need or whether
+ChatGPT missed the point.
