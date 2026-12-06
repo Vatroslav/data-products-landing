@@ -129,3 +129,5 @@ what I actually build matters too, so I'll move on to building soon - first the 
 
 ChatGPT did the research really fast. First I'm giving it to Claude to check whether it's what we need or whether
 ChatGPT missed the point.
+
+ChatGPT's research answered our questions. The full research is available [here](research/benchmarks-report.md).
