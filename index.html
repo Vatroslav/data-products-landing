@@ -51,7 +51,7 @@ header nav .btn{padding:9px 14px;font-size:14px}
 /* red arrow from the heading's question mark to the factory floor (wide screens only) */
 .cue{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 .cue path{fill:none;stroke:var(--coral);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.cue-t{font:650 15px var(--sans);fill:var(--coral);text-anchor:middle}
+.cue-t{font:650 14px var(--sans);fill:var(--coral);text-anchor:middle}
 /* the same words as plain text: on phones above the floor, on narrow two-column screens under the heading */
 .tap-cue{display:none;margin:12px 0 0;color:var(--coral);font-weight:650;font-size:16px}
 .hero.cue-narrow .tap-cue{display:block}
@@ -285,7 +285,7 @@ dialog::backdrop{background:rgba(28,34,32,.45)}
 <span id="top"></span>
 <!-- STATION 00: the interaction -->
 <section class="hero" data-track-section="interaction" aria-labelledby="h-hero">
-  <svg class="cue" id="cue" aria-hidden="true"><path id="cue-line"/><path id="cue-head"/><text class="cue-t" id="cue-text"></text></svg>
+  <svg class="cue" id="cue" aria-hidden="true"><path id="cue-line"/><path id="cue-head"/><text class="cue-t" dy="-9"><textPath id="cue-text" href="#cue-line" xlink:href="#cue-line" startOffset="53%"></textPath></text><text class="cue-t" id="cue-measure" visibility="hidden"></text></svg>
   <div class="wrap">
     <div class="hero-copy">
       <span class="mono">What is a data product?</span>
@@ -991,25 +991,41 @@ function onScroll(){
 }
 /* ---------- red arrow: heading's question mark -> factory floor ---------- */
 var hero = document.querySelector('.hero'), qMark = document.getElementById('q-mark'), cue = document.getElementById('cue');
-var tapCue = document.getElementById('tap-cue'), cueText = document.getElementById('cue-text'), lead = document.querySelector('.hero-copy .lead');
+var tapCue = document.getElementById('tap-cue'), cueText = document.getElementById('cue-text');
 var wide = window.matchMedia('(min-width:861px)');
 var CUE = (window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click') + ' a team to ask';
-cueText.textContent = CUE;
+var cueMeasure = document.getElementById('cue-measure'), cueLine = document.getElementById('cue-line');
+cueText.textContent = CUE; cueMeasure.textContent = CUE;
+var heading = document.getElementById('h-hero');
+// true when no letter on the curve touches a line of the heading (line boxes trimmed by the font's descent)
+function cueClearOfHeading(h){
+  var r = document.createRange(); r.selectNodeContents(heading);
+  var lines = r.getClientRects(), descent = parseFloat(getComputedStyle(heading).fontSize) * 0.25, txt = cueText.parentNode;
+  try {
+    for (var k = 0; k < txt.getNumberOfChars(); k++){
+      // a character's box starts above its letters; skip that empty band at the top
+      var e = txt.getExtentOfChar(k), left = e.x + h.left, top = e.y + h.top + e.height * 0.22, right = left + e.width, bottom = e.y + h.top + e.height;
+      for (var i = 0; i < lines.length; i++){
+        var L = lines[i];
+        if (right > L.left - 4 && left < L.right + 4 && bottom > L.top && top < L.bottom - descent + 4) return false;
+      }
+    }
+  } catch (err){ return false; }
+  return true;
+}
 function placeCue(){
   tapCue.textContent = CUE;
   if (!wide.matches){ hero.classList.remove('cue-narrow'); return; } // phones: CSS hides the arrow, the text sits above the floor
-  var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect(), l = lead.getBoundingClientRect();
-  var sx = q.right - h.left + 12, sy = q.top - h.top + q.height * 0.5;
-  var ex = s.left - h.left - 14;
+  var h = hero.getBoundingClientRect(), q = qMark.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  var sx = q.right - h.left + 8, sy = q.top - h.top + q.height * 0.74;
+  var ex = s.left - h.left - 10;
   var ey = Math.max(s.top - h.top + 40, Math.min(s.bottom - h.top - 40, sy));
-  // the words go under the arrow; if they don't fit between the heading and the floor, show them under the heading instead
-  var fits = ex - sx >= cueText.getComputedTextLength() + 12 && sy + 30 <= l.top - h.top;
+  var cx = (sx + ex) / 2, cy = Math.min(sy, ey) - Math.min(44, (ex - sx) * 0.26);
+  cueLine.setAttribute('d', 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1));
+  // the words ride on the arrow's curve; if the curve is too short for them, show them under the heading instead
+  var fits = cueLine.getTotalLength() >= cueMeasure.getComputedTextLength() + 24 && cueClearOfHeading(h);
   hero.classList.toggle('cue-narrow', !fits);
   if (!fits){ tapCue.textContent = CUE + ' →'; return; }
-  cueText.setAttribute('x', ((sx + ex) / 2).toFixed(1));
-  cueText.setAttribute('y', (sy + 26).toFixed(1));
-  var cx = (sx + ex) / 2, cy = Math.min(sy, ey) - Math.min(70, (ex - sx) * 0.35);
-  document.getElementById('cue-line').setAttribute('d', 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1));
   var a = Math.atan2(ey - cy, ex - cx), L = 14, sp = 0.5;
   document.getElementById('cue-head').setAttribute('d',
     'M' + (ex - L * Math.cos(a - sp)).toFixed(1) + ',' + (ey - L * Math.sin(a - sp)).toFixed(1) +
@@ -1020,7 +1036,7 @@ placeCue();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCue);
 
 addEventListener('scroll', onScroll, {passive:true});
-addEventListener('resize', function(){ onScroll(); placeCue(); bubble.classList.remove('show'); });
+addEventListener('resize', function(){ onScroll(); placeCue(); requestAnimationFrame(placeCue); bubble.classList.remove('show'); });
 onScroll();
 })();
 </script>
